@@ -382,6 +382,26 @@
   if (getHist().length) fillForm(getHist()[getHist().length - 1]);
 
   // ---- Xác nhận tham dự ----
+  // ---- 2 trái tim nhỏ va nhau ở cuối lời chúc khi khách ngừng gõ ----
+  (function kissHearts() {
+    const ta = $("f-msg"), kiss = $("kiss"); if (!ta) return;
+    const mirror = el("div", "ta-mirror"); ta.parentNode.append(mirror);
+    let t = null;
+    const place = () => {
+      const cs = getComputedStyle(ta);
+      ["fontFamily","fontSize","fontWeight","lineHeight","letterSpacing","paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopWidth","borderLeftWidth","borderRightWidth","boxSizing","whiteSpace","wordWrap"].forEach((p) => (mirror.style[p] = cs[p]));
+      mirror.style.width = ta.offsetWidth + "px";
+      mirror.textContent = ta.value; const m = document.createElement("span"); m.textContent = "​"; mirror.append(m);
+      const x = m.offsetLeft + 4, y = m.offsetTop - ta.scrollTop + (parseFloat(cs.lineHeight) || 22) / 2;
+      kiss.style.left = Math.min(x, ta.offsetWidth - 38) + "px"; kiss.style.top = Math.min(y, ta.offsetHeight - 12) + "px";
+    };
+    const idle = () => { if (ta.value.trim()) { place(); kiss.classList.add("on"); } };
+    ta.addEventListener("input", () => { kiss.classList.remove("on"); clearTimeout(t); t = setTimeout(idle, 700); });
+    ta.addEventListener("scroll", () => kiss.classList.contains("on") && place());
+    addEventListener("resize", () => kiss.classList.contains("on") && place());
+    form.addEventListener("submit", () => setTimeout(() => { if (!ta.value.trim()) kiss.classList.remove("on"); }, 0));
+  })();
+
   // Kiểm tra trường bắt buộc: tô hồng ô thiếu + báo lỗi
   const reqFields = [...form.querySelectorAll("[required]")];
   const markField = (f) => {

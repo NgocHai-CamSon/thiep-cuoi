@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -128,13 +128,12 @@
       <label>Số người<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
       <label>Khách của<select name="side"><option>Nhà trai</option><option>Nhà gái</option></select></label>
     </div>
-    <label>Lời chúc<textarea name="message" rows="3" maxlength="500" placeholder="Gửi lời chúc tới cô dâu chú rể…"></textarea></label>
+    <label>Lời chúc<span class="wish-wrap"><textarea name="message" id="f-msg" rows="3" maxlength="500" placeholder="Gửi lời chúc tới cô dâu chú rể…"></textarea><span class="kiss" id="kiss" aria-hidden="true"><i>❤</i><i>❤</i></span></span></label>
     <input type="hidden" name="event" id="f-event">
     <button class="btn" type="submit" id="rsvp-btn">Gửi xác nhận</button>
     <p class="form-msg" id="form-msg"></p>
   </form>
   <h3 class="sub-title">Sổ lưu bút</h3>
-  <p class="sub">3 lời chúc gần nhất</p>
   <div class="wishes" id="wishes"></div>
 </section>
 
@@ -175,7 +174,7 @@
 <div id="lightbox" class="lightbox" hidden><img alt=""><button aria-label="Đóng">×</button></div>
 <div id="toast" class="toast"></div>
 
-<script src="config.js?v=21"></script>
-<script src="app.js?v=21"></script>
+<script src="config.js?v=22"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

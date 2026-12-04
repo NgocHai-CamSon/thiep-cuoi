@@ -324,3 +324,15 @@ h2.title::after{content:"";display:block;width:120px;height:34px;margin:.3rem au
 .tl-item{position:relative;z-index:2}
 @media(max-width:700px){.timeline{padding-left:34px}}
 
+
+/* 2 trái tim va nhau ở cuối lời chúc */
+.wish-wrap{position:relative;display:block}
+.wish-wrap textarea{width:100%;display:block}
+.ta-mirror{position:absolute;left:0;top:0;visibility:hidden;white-space:pre-wrap;word-wrap:break-word;overflow:hidden;pointer-events:none;border-style:solid;border-color:transparent}
+.kiss{position:absolute;display:none;transform:translateY(-50%);pointer-events:none;font-size:11px;line-height:1;width:30px;height:14px}
+.kiss.on{display:block}
+.kiss i{position:absolute;top:0;font-style:normal;color:#e05b7a}
+.kiss i:first-child{left:0;animation:kissL 1.2s ease-in-out infinite}
+.kiss i:last-child{right:0;color:#f39ab0;animation:kissR 1.2s ease-in-out infinite}
+@keyframes kissL{0%,100%{transform:translateX(0) rotate(-10deg)}45%{transform:translateX(7px) rotate(8deg) scale(1.15)}55%{transform:translateX(6px) rotate(8deg) scale(1.15)}}
+@keyframes kissR{0%,100%{transform:translateX(0) rotate(10deg)}45%{transform:translateX(-7px) rotate(-8deg) scale(1.15)}55%{transform:translateX(-6px) rotate(-8deg) scale(1.15)}}

@@ -82,7 +82,7 @@
 
   // ---- Mở thiệp ----
   const envelope = $("envelope");
-  const openCard = () => { envelope.classList.add("hide"); setTimeout(() => envelope.remove(), 900); playMusic(); };
+  const openCard = () => { envelope.classList.add("hide"); setTimeout(() => envelope.remove(), 900); if (W.music || !IS_MOBILE) playMusic(); };
   $("open-btn").addEventListener("click", openCard);
   if (location.hash) envelope.remove(); // link có #gift, #rsvp… thì vào thẳng mục đó
 
@@ -101,44 +101,49 @@
   };
   function playMusic() {
     userOff = false; soundOn = true; render();
-    if (YT_CFG) { if (ytReady) { ytPlayer.unMute(); ytPlayer.setVolume(80); ytPlayer.playVideo(); } return; }
-    if (W.music) audio.play().catch(() => { soundOn = false; render(); });
+    if (W.music) { audio.play().catch(() => { soundOn = false; render(); }); return; }   // ưu tiên file mp3 nếu có
+    if (YT_CFG) { if (!ytLoading) loadYT(); if (ytReady) { ytPlayer.unMute(); ytPlayer.setVolume(80); ytPlayer.playVideo(); } return; }
   }
   function stopMusic() {
     userOff = true; soundOn = false; render();
-    if (YT_CFG) { if (ytReady) { ytPlayer.mute(); ytPlayer.pauseVideo(); } } else audio.pause();
+    if (W.music) audio.pause(); else if (ytReady) { ytPlayer.mute(); ytPlayer.pauseVideo(); }
   }
   if (YT_CFG || W.music) { mbtn.hidden = false; render(); }
-  if (YT_CFG) {
+  // Điện thoại / Zalo / Messenger: video YouTube có thể bật toàn màn hình -> KHÔNG tự tải video khi mở thiệp.
+  const IS_MOBILE = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  let ytLoading = false;
+  const loadYT = () => {
+    if (ytLoading || !YT_CFG) return; ytLoading = true;
     const wrap = el("div", "yt-mini"); wrap.innerHTML = '<div id="yt-player"></div>'; document.body.append(wrap);
     window.onYouTubeIframeAPIReady = () => {
       ytPlayer = new YT.Player("yt-player", {
         width: 200, height: 113, videoId: YT_CFG.id,
-        playerVars: { start: YT_CFG.start || 0, autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
+        playerVars: { start: YT_CFG.start || 0, autoplay: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
         events: {
           onReady: (ev) => {
             ytReady = true;
             const f = ev.target.getIframe(); f.setAttribute("allow", "autoplay; encrypted-media"); f.setAttribute("playsinline", "1");
-            ev.target.mute(); ev.target.playVideo();              // chạy sẵn, tắt tiếng (trình duyệt cho phép)
-            if (soundOn) { ev.target.unMute(); ev.target.setVolume(80); }
+            if (soundOn) { ev.target.unMute(); ev.target.setVolume(80); ev.target.playVideo(); } else ev.target.pauseVideo();
           },
           onStateChange: (ev) => {
-            if (ev.data === 0) { ytPlayer.seekTo(YT_CFG.start || 0, true); ytPlayer.playVideo(); } // hết bài -> quay lại điệp khúc
-            if (ev.data === 2 && soundOn && !userOff) ytPlayer.playVideo();                   // bị dừng ngoài ý muốn -> chạy tiếp
+            if (ev.data === 0) { ytPlayer.seekTo(YT_CFG.start || 0, true); ytPlayer.playVideo(); }
+            if (ev.data === 2 && soundOn && !userOff) ytPlayer.playVideo();
           }
         }
       });
       if (YT_CFG.end) setInterval(() => { if (ytReady && ytPlayer.getCurrentTime() >= YT_CFG.end) ytPlayer.seekTo(YT_CFG.start || 0, true); }, 500);
     };
     const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.append(tag);
-  } else if (W.music) {
+  };
+  if (YT_CFG && !IS_MOBILE) loadYT();   // máy tính: tải sẵn (tạm dừng, không hiện gì), bấm "Mở thiệp" là phát
+  if (W.music) {
     audio.preload = "auto"; audio.src = W.music; audio.loop = true;
     audio.addEventListener("error", () => { mbtn.hidden = true; });
   }
   // Lần chạm đầu tiên ở bất kỳ đâu trên trang -> bật tiếng (trừ khi khách đã tự tắt)
   const firstTouch = (e) => {
     if (e.target.closest && e.target.closest("#music-btn")) return;
-    if (!userOff && !soundOn) playMusic();
+    if (!userOff && !soundOn && (W.music || !IS_MOBILE)) playMusic();
     ["pointerdown", "touchend", "click", "keydown"].forEach((t) => removeEventListener(t, firstTouch, true));
   };
   ["pointerdown", "touchend", "click", "keydown"].forEach((t) => addEventListener(t, firstTouch, true));

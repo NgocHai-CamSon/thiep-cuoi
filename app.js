@@ -15,7 +15,7 @@
 
   const names = `${W.groom.name} & ${W.bride.name}`;
   const mainDate = new Date(currentEvent ? currentEvent.datetime : W.mainDate);
-  document.title = `Thiệp cưới ${names}`;
+  document.title = `${names} — Lời mời ngày chung đôi`;
 
   // ---- Bìa & thông tin chung ----
   const initial = (n) => n.trim().split(/\s+/).pop().charAt(0).toUpperCase();
@@ -188,14 +188,47 @@
     $("event-list").append(card);
   });
 
-  // ---- Album + lightbox ----
+  // ---- Album dạng lật thẻ 3D (coverflow) + xem lớn ----
   const lb = $("lightbox");
-  W.album.forEach((src) => {
-    const img = el("img"); img.src = src; img.loading = "lazy"; img.alt = "Ảnh cưới";
-    img.addEventListener("click", () => { lb.querySelector("img").src = src; lb.hidden = false; });
-    $("gallery").append(img);
-  });
   lb.addEventListener("click", () => (lb.hidden = true));
+  (function coverflow() {
+    const photos = W.album, n = photos.length, box = $("cf");
+    let idx = 0;
+    const cards = photos.map((src, i) => {
+      const c = el("div", "cf-card"); const im = el("img"); im.src = src; im.alt = "Ảnh cưới " + (i + 1); im.loading = "lazy"; im.draggable = false;
+      c.append(im);
+      c.addEventListener("click", () => { if (moved) return; if (i === idx) { lb.querySelector("img").src = src; lb.hidden = false; } else go(i); });
+      box.append(c); return c;
+    });
+    const dotsBox = $("cf-dots");
+    const render = () => {
+      cards.forEach((c, i) => {
+        let d = i - idx; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const a = Math.abs(d);
+        c.style.transform = `translate(-50%,-50%) translateX(${d * 58}%) translateZ(${-a * 140}px) rotateY(${d === 0 ? 0 : d > 0 ? -38 : 38}deg) scale(${d === 0 ? 1 : 0.92})`;
+        c.style.zIndex = 100 - a; c.style.opacity = a > 2 ? 0 : a === 2 ? 0.5 : 1;
+        c.style.pointerEvents = a > 2 ? "none" : "auto";
+        c.classList.toggle("active", d === 0);
+      });
+      $("cf-count").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      // chấm phân trang: tối đa 7 chấm quanh ảnh hiện tại
+      dotsBox.innerHTML = ""; const w = Math.min(7, n); let st = Math.max(0, Math.min(idx - 3, n - w));
+      for (let i = st; i < st + w; i++) { const d = el("button", "cf-dot" + (i === idx ? " on" : "")); d.type = "button"; d.setAttribute("aria-label", "Ảnh " + (i + 1)); d.onclick = () => go(i); dotsBox.append(d); }
+    };
+    const go = (i) => { idx = (i + n) % n; render(); };
+    $("cf-prev").onclick = () => go(idx - 1);
+    $("cf-next").onclick = () => go(idx + 1);
+    // kéo / vuốt
+    let x0 = null, moved = false;
+    const down = (x) => { x0 = x; moved = false; };
+    const up = (x) => { if (x0 == null) return; const dx = x - x0; x0 = null; if (Math.abs(dx) > 35) { moved = true; go(idx + (dx < 0 ? 1 : -1)); setTimeout(() => (moved = false), 50); } };
+    box.addEventListener("touchstart", (e) => down(e.touches[0].clientX), { passive: true });
+    box.addEventListener("touchend", (e) => up(e.changedTouches[0].clientX));
+    box.addEventListener("mousedown", (e) => down(e.clientX));
+    addEventListener("mouseup", (e) => up(e.clientX));
+    addEventListener("keydown", (e) => { if (lb.hidden === false) return; if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); });
+    render();
+  })();
 
   // ---- Mừng cưới: 2 bao lì xì, bấm để xem tài khoản ----
   const lixiSvg = `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

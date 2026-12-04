@@ -27,9 +27,39 @@
   $("env-guest").textContent = guest;
   $("hero-names").textContent = names;
   $("hero-date").textContent = fmtDate(mainDate);
-  // Dải ảnh chạy từ phải qua trái (nhân đôi để chạy liên tục)
-  const strip = [W.coverPhoto, ...W.album.filter((x) => x !== W.coverPhoto)];
-  [...strip, ...strip].forEach((src) => { const im = el("img"); im.src = src; im.alt = ""; $("marquee").append(im); });
+  // ---- Slider ảnh đầu trang: tự chạy phải -> trái, có chấm phân trang ----
+  (function slider() {
+    const photos = [W.coverPhoto, ...W.album.filter((x) => x !== W.coverPhoto)];
+    const track = $("slider-track"), dotsBox = $("slider-dots"), n = photos.length;
+    const per = () => (innerWidth >= 1000 ? 3 : innerWidth >= 640 ? 2 : 1);
+    [...photos, ...photos.slice(0, 3)].forEach((src, i) => {
+      const s = el("div", "slide"); const im = el("img"); im.src = src; im.alt = ""; if (i > 1) im.loading = "lazy"; s.append(im); track.append(s);
+    });
+    const dots = photos.map((_, i) => {
+      const d = el("button", "dot"); d.type = "button"; d.setAttribute("aria-label", "Ảnh " + (i + 1));
+      d.addEventListener("click", () => { go(i); pause(); }); dotsBox.append(d); return d;
+    });
+    let idx = 0, timer = null, resume = null;
+    const place = (anim) => {
+      track.style.transition = anim ? "transform .9s cubic-bezier(.45,.05,.25,1)" : "none";
+      track.style.transform = `translateX(${-idx * (100 / per())}%)`;
+      dots.forEach((d, i) => d.classList.toggle("on", i === idx % n));
+    };
+    const go = (i) => { idx = i; place(true); };
+    track.addEventListener("transitionend", () => { if (idx >= n) { idx -= n; place(false); } });
+    const next = () => go(idx + 1);
+    const start = () => { clearInterval(timer); timer = setInterval(next, 3500); };
+    const pause = () => { clearInterval(timer); clearTimeout(resume); resume = setTimeout(start, 3000); }; // người dùng chọn ảnh -> chờ 3s rồi tự chạy tiếp
+    // vuốt trên điện thoại
+    let x0 = null;
+    $("slider").addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    $("slider").addEventListener("touchend", (e) => {
+      if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(dx < 0 ? idx + 1 : (idx - 1 + n) % n); pause(); }
+    });
+    addEventListener("resize", () => place(false));
+    place(false); start();
+  })();
   $("quote").textContent = `“${W.quote}”`;
   $("quote-author").textContent = W.quoteAuthor ? `— ${W.quoteAuthor}` : "";
   const parents = (p) => `${p.father}\n${p.mother}\n${p.address}`;

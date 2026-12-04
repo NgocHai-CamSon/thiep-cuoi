@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -44,7 +44,8 @@
 <audio id="bgm" loop preload="none"></audio>
 
 <header id="home" class="hero">
-  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+  <div class="slider" id="slider"><div class="slider-track" id="slider-track"></div></div>
+  <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Chọn ảnh"></div>
   <div class="hero-overlay">
     <p class="hero-small">The Wedding Of</p>
     <h1 class="script" id="hero-names"></h1>
@@ -133,35 +134,25 @@
 </section>
 
 <footer class="thanks">
-  <div class="thanks-art" aria-hidden="true">
-    <svg viewBox="0 0 400 285" xmlns="http://www.w3.org/2000/svg">
+  <div class="veil" aria-hidden="true">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#c9a15a"/><stop offset="1" stop-color="#f1d28d"/></linearGradient>
-        <linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4c9d3"/></linearGradient>
+        <linearGradient id="v1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="v2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9ef" stop-opacity=".9"/><stop offset="1" stop-color="#f7c9d5" stop-opacity="0"/></linearGradient>
       </defs>
-      <!-- đôi guốc cưới -->
-      <g transform="translate(18 120)">
-        <path d="M6 96c22 2 46-6 64-24 18-18 34-30 58-28 22 2 34-10 46-34l8 4c-6 24-10 46-10 78h-8c0-14-4-22-14-22-24 0-44 14-64 26-18 10-44 12-80 6z" fill="url(#pearl)" stroke="#c97f92" stroke-width="2"/>
-        <path d="M162 86l4 44h-6l-6-40" fill="#e8b4c0" stroke="#c97f92" stroke-width="1.6"/>
-        <path d="M60 76c10 4 22 4 30-2" fill="none" stroke="#c97f92" stroke-width="1.4"/>
-        <circle cx="74" cy="70" r="6" fill="#f3b8c6" stroke="#c97f92"/>
+      <path class="v a" d="M0 0h600v70c-60 40-120 10-170 50s-110 90-180 60S120 120 70 170 0 230 0 230z" fill="url(#v1)"/>
+      <path class="v b" d="M0 0h600v40c-80 60-150 0-220 50s-130 70-200 40S60 90 0 140z" fill="url(#v2)"/>
+      <path class="v c" d="M600 0v260c-40-30-70-90-110-120s-90-40-120-100S420 0 420 0z" fill="url(#v1)" opacity=".7"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2">
+        <path class="v a" d="M40 0c20 60 0 120 40 190"/><path class="v b" d="M150 0c10 50-20 100 10 150"/><path class="v c" d="M520 0c-10 70 30 120 20 200"/>
       </g>
-      <g transform="translate(90 150) scale(.86)">
-        <path d="M6 96c22 2 46-6 64-24 18-18 34-30 58-28 22 2 34-10 46-34l8 4c-6 24-10 46-10 78h-8c0-14-4-22-14-22-24 0-44 14-64 26-18 10-44 12-80 6z" fill="url(#pearl)" stroke="#c97f92" stroke-width="2"/>
-        <path d="M162 86l4 44h-6l-6-40" fill="#e8b4c0" stroke="#c97f92" stroke-width="1.6"/>
-        <circle cx="74" cy="70" r="6" fill="#f3b8c6" stroke="#c97f92"/>
-      </g>
-      <!-- hai chiếc nhẫn -->
-      <g transform="translate(300 175)">
-        <ellipse cx="-22" cy="0" rx="34" ry="34" fill="none" stroke="url(#gold)" stroke-width="7"/>
-        <ellipse cx="22" cy="8" rx="30" ry="30" fill="none" stroke="url(#gold)" stroke-width="6"/>
-        <path d="M-32-40l10-12 10 12-10 8z" fill="#ffffff" stroke="#c9a15a" stroke-width="1.4"/>
-        <path d="M-22-52v20M-32-40h20" stroke="#e9d6a6" stroke-width=".8"/>
-      </g>
-      <g fill="#f3b8c6" opacity=".8"><circle cx="250" cy="110" r="3"/><circle cx="350" cy="120" r="2"/><circle cx="230" cy="220" r="2.5"/></g>
     </svg>
   </div>
   <div class="thanks-card">
+    <div class="plane-sky" aria-hidden="true">
+      <svg class="plane-trail" viewBox="0 0 500 70" preserveAspectRatio="none"><path d="M-20 60C80 50 110 15 180 22S300 55 360 40 460 10 520 0" fill="none" stroke="#c97f92" stroke-width="1.5" stroke-dasharray="4 7" opacity=".45"/></svg>
+      <svg class="plane" viewBox="0 0 64 40" width="44" height="28"><path d="M2 20L62 2 44 38 30 26z" fill="#fff" stroke="#c97f92" stroke-width="1.6" stroke-linejoin="round"/><path d="M62 2L30 26l-6 12 6-12" fill="#f6d3dc" stroke="#c97f92" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 20l28 6" stroke="#c97f92" stroke-width="1.2"/></svg>
+    </div>
     <h2 class="script">Thank you!</h2>
     <p class="thanks-lead">Cảm ơn bạn đã dành thời gian ghé thăm và chung vui cùng chúng mình.</p>
     <p id="thank-text"></p>
@@ -172,7 +163,7 @@
 <div id="lightbox" class="lightbox" hidden><img alt=""><button aria-label="Đóng">×</button></div>
 <div id="toast" class="toast"></div>
 
-<script src="config.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

@@ -277,3 +277,11 @@ h2.title::after{content:"";display:block;width:120px;height:34px;margin:.3rem au
 .thanks-card > h2,.thanks-card > p{position:relative;z-index:1}
 /* Ẩn khung video YouTube, chỉ giữ tiếng */
 .yt-mini{width:1px;height:1px;opacity:0;pointer-events:none;border:0;box-shadow:none;left:0;bottom:0}
+
+/* Nút nhạc: quay khi đang phát, đứng yên + gạch chéo khi tắt */
+.music-btn{display:flex;align-items:center;justify-content:center;font-size:0}
+.music-btn[hidden]{display:none}
+.music-btn:not(.playing){animation:none;background:#b9a0a6}
+.music-btn.playing{animation:spin 4s linear infinite;background:var(--main)}
+.yt-mini{width:2px;height:2px;opacity:0.01;pointer-events:none;overflow:hidden;position:fixed;left:0;bottom:0;z-index:-1}
+.yt-mini iframe{width:200px;height:113px}

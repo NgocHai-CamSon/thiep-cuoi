@@ -87,29 +87,44 @@
   if (location.hash) envelope.remove(); // link có #gift, #rsvp… thì vào thẳng mục đó
 
   // ---- Nhạc nền: YouTube (điệp khúc, lặp lại) hoặc file mp3 ----
+  // Trình duyệt điện thoại chặn phát nhạc có tiếng khi chưa chạm màn hình.
+  // => Video được tải sẵn ở chế độ tắt tiếng; lần chạm đầu tiên (nút "Mở thiệp" hoặc bất kỳ chỗ nào) sẽ bật tiếng ngay.
   const audio = $("bgm"), mbtn = $("music-btn");
   const YT_CFG = W.youtube && W.youtube.id ? W.youtube : null;
-  let ytPlayer = null, ytReady = false, wantPlay = false;
-  const setPlaying = (on) => mbtn.classList.toggle("playing", on);
+  const ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#fff"/><circle cx="17" cy="16" r="3" fill="#fff"/></svg>';
+  const ICON_OFF = ICON_ON.replace('</svg>', '<path d="M3 3l18 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>');
+  let ytPlayer = null, ytReady = false, soundOn = false, userOff = false;
+  const render = () => {
+    mbtn.innerHTML = soundOn ? ICON_ON : ICON_OFF;
+    mbtn.classList.toggle("playing", soundOn);
+    mbtn.setAttribute("aria-label", soundOn ? "Tắt nhạc" : "Bật nhạc");
+  };
   function playMusic() {
-    if (YT_CFG) { wantPlay = true; if (ytReady) { ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); } return; }
-    if (!W.music) return;
-    audio.play().then(() => setPlaying(true)).catch(() => {});
+    userOff = false; soundOn = true; render();
+    if (YT_CFG) { if (ytReady) { ytPlayer.unMute(); ytPlayer.setVolume(80); ytPlayer.playVideo(); } return; }
+    if (W.music) audio.play().catch(() => { soundOn = false; render(); });
   }
-  function pauseMusic() { if (YT_CFG) { wantPlay = false; ytReady && ytPlayer.pauseVideo(); } else { audio.pause(); } setPlaying(false); }
-  const isPlaying = () => (YT_CFG ? ytReady && ytPlayer.getPlayerState() === 1 : !audio.paused);
+  function stopMusic() {
+    userOff = true; soundOn = false; render();
+    if (YT_CFG) { if (ytReady) { ytPlayer.mute(); ytPlayer.pauseVideo(); } } else audio.pause();
+  }
+  if (YT_CFG || W.music) { mbtn.hidden = false; render(); }
   if (YT_CFG) {
-    mbtn.hidden = false;
     const wrap = el("div", "yt-mini"); wrap.innerHTML = '<div id="yt-player"></div>'; document.body.append(wrap);
     window.onYouTubeIframeAPIReady = () => {
       ytPlayer = new YT.Player("yt-player", {
-        width: 160, height: 90, videoId: YT_CFG.id,
-        playerVars: { start: YT_CFG.start || 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1 },
+        width: 200, height: 113, videoId: YT_CFG.id,
+        playerVars: { start: YT_CFG.start || 0, autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
         events: {
-          onReady: () => { ytReady = true; if (wantPlay) playMusic(); },
+          onReady: (ev) => {
+            ytReady = true;
+            const f = ev.target.getIframe(); f.setAttribute("allow", "autoplay; encrypted-media"); f.setAttribute("playsinline", "1");
+            ev.target.mute(); ev.target.playVideo();              // chạy sẵn, tắt tiếng (trình duyệt cho phép)
+            if (soundOn) { ev.target.unMute(); ev.target.setVolume(80); }
+          },
           onStateChange: (ev) => {
-            setPlaying(ev.data === 1);
             if (ev.data === 0) { ytPlayer.seekTo(YT_CFG.start || 0, true); ytPlayer.playVideo(); } // hết bài -> quay lại điệp khúc
+            if (ev.data === 2 && soundOn && !userOff) ytPlayer.playVideo();                   // bị dừng ngoài ý muốn -> chạy tiếp
           }
         }
       });
@@ -117,10 +132,17 @@
     };
     const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.append(tag);
   } else if (W.music) {
-    audio.preload = "auto"; audio.src = W.music; mbtn.hidden = false;
+    audio.preload = "auto"; audio.src = W.music; audio.loop = true;
     audio.addEventListener("error", () => { mbtn.hidden = true; });
   }
-  mbtn.addEventListener("click", () => (isPlaying() ? pauseMusic() : playMusic()));
+  // Lần chạm đầu tiên ở bất kỳ đâu trên trang -> bật tiếng (trừ khi khách đã tự tắt)
+  const firstTouch = (e) => {
+    if (e.target.closest && e.target.closest("#music-btn")) return;
+    if (!userOff && !soundOn) playMusic();
+    ["pointerdown", "touchend", "click", "keydown"].forEach((t) => removeEventListener(t, firstTouch, true));
+  };
+  ["pointerdown", "touchend", "click", "keydown"].forEach((t) => addEventListener(t, firstTouch, true));
+  mbtn.addEventListener("click", () => (soundOn ? stopMusic() : playMusic()));
 
   // ---- Đếm ngược ----
   $("cd-label").textContent = `${currentEvent ? currentEvent.title : "Ngày cưới"} – ${fmtTime(mainDate)} ${DAYS[mainDate.getDay()]}, ${fmtDate(mainDate)}`;

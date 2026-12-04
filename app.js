@@ -316,9 +316,23 @@
   if (getHist().length) fillForm(getHist()[getHist().length - 1]);
 
   // ---- Xác nhận tham dự ----
+  // Kiểm tra trường bắt buộc: tô hồng ô thiếu + báo lỗi
+  const reqFields = [...form.querySelectorAll("[required]")];
+  const markField = (f) => {
+    const bad = !String(f.value || "").trim();
+    f.closest(".field").classList.toggle("invalid", bad);
+    return !bad;
+  };
+  reqFields.forEach((f) => ["input", "change"].forEach((t) => f.addEventListener(t, () => { if (f.closest(".field").classList.contains("invalid")) markField(f); })));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const msg = $("form-msg"), btn = $("rsvp-btn");
+    const bad = reqFields.filter((f) => !markField(f));
+    if (bad.length) {
+      msg.className = "form-msg err"; msg.textContent = "Vui lòng nhập đầy đủ các trường bắt buộc (*)";
+      bad[0].focus(); bad[0].closest(".field").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const data = new URLSearchParams(new FormData(form));
     data.append("invitedAs", guest);
     const rec = { name: data.get("name"), attend: data.get("attend"), guests: data.get("guests"), side: data.get("side"), message: data.get("message"),

@@ -304,3 +304,13 @@ h2.title::after{content:"";display:block;width:120px;height:34px;margin:.3rem au
 .cf-dot{width:8px;height:8px;border-radius:50%;border:0;background:#d9c5ca;padding:0;cursor:pointer;transition:.3s}
 .cf-dot.on{width:28px;border-radius:6px;background:var(--dark)}
 .cf-hint{font-size:.85rem;color:#8a7a7e}
+
+/* Trường bắt buộc */
+.req{color:#e02424;font-weight:700}
+.field .err-msg{display:none;color:#e02424;font-size:.8rem;margin-top:.1rem}
+.field.invalid input,.field.invalid select{background:#ffe3ea;border-color:#e02424;box-shadow:0 0 0 3px rgba(224,36,36,.12)}
+.field.invalid .err-msg{display:block}
+.field.invalid{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.form label.field{display:block}
+.form label.field input,.form label.field select{display:block;width:100%;margin-top:.3rem}

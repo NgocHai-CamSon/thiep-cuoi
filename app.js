@@ -164,6 +164,63 @@
     item.append(ph, tx); $("timeline").append(item);
   });
 
+  // ---- Máy bay giấy bay dọc đường chỉ chuyện tình, theo vị trí cuộn ----
+  (function storyPlane() {
+    const tl = $("timeline"); const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg"); svg.classList.add("tl-svg"); svg.setAttribute("aria-hidden", "true");
+    const base = document.createElementNS(NS, "path"); base.classList.add("tl-line");
+    const done = document.createElementNS(NS, "path"); done.classList.add("tl-done");
+    const plane = document.createElementNS(NS, "g"); plane.classList.add("tl-plane");
+    plane.innerHTML = '<path d="M-19 -12 L22 0 L-19 12 L-11 0 Z" fill="#fff" stroke="#c97f92" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 0 L-11 0 L-19 12" fill="#f6d3dc" stroke="#c97f92" stroke-width="1.4" stroke-linejoin="round"/>';
+    svg.append(base, done, plane); tl.prepend(svg);
+    let total = 0, cur = 0, target = 0, ticking = false, anchors = [[0, 0]];
+    // Vị trí cuộn (y trong khung chuyện tình) -> độ dài trên đường bay; mỗi ảnh: từ đầu ảnh đến cuối ảnh = lượn + vòng lại
+    const lenAtY = (y) => {
+      if (y <= 0) return 0;
+      for (let i = 1; i < anchors.length; i++) {
+        const [y0, l0] = anchors[i - 1], [y1, l1] = anchors[i];
+        if (y <= y1) return y1 === y0 ? l1 : l0 + ((y - y0) / (y1 - y0)) * (l1 - l0);
+      }
+      return total;
+    };
+    const build = () => {
+      const W0 = tl.clientWidth, H = tl.scrollHeight, mobile = innerWidth <= 700;
+      svg.setAttribute("viewBox", `0 0 ${W0} ${H}`); svg.style.height = H + "px";
+      const x = mobile ? 14 : W0 / 2, amp = mobile ? 9 : 16, r = mobile ? 16 : 26;
+      const tTop = tl.getBoundingClientRect().top;
+      let d = `M ${x} 0`; anchors = [[0, 0]];
+      const measure = (s) => { base.setAttribute("d", s); return base.getTotalLength(); };
+      [...tl.querySelectorAll(".tl-item")].forEach((it) => {
+        const rc = it.getBoundingClientRect(); const top = rc.top - tTop, bot = rc.bottom - tTop, h = bot - top;
+        d += ` L ${x} ${top}`; anchors.push([top, measure(d)]);
+        d += ` C ${x + amp} ${top + h / 3} ${x - amp} ${top + (2 * h) / 3} ${x} ${bot - r}`;          // lượn từ đầu đến cuối ảnh
+        d += ` C ${x + r * 2.2} ${bot + r * 1.2} ${x - r * 2.2} ${bot + r * 1.2} ${x} ${bot - r}`;    // vòng lại
+        d += ` L ${x} ${bot}`; anchors.push([bot, measure(d)]);
+      });
+      d += ` L ${x} ${H}`;
+      base.setAttribute("d", d); done.setAttribute("d", d);
+      total = base.getTotalLength(); anchors.push([H, total]); done.style.strokeDasharray = total; update(true);
+    };
+    const update = (jump) => {
+      const rc = tl.getBoundingClientRect();
+      target = total ? lenAtY(innerHeight * 0.55 - rc.top) / total : 0;
+      if (jump) cur = target;
+      if (!ticking) { ticking = true; requestAnimationFrame(step); }
+    };
+    const step = () => {
+      cur += (target - cur) * 0.12;
+      const L = cur * total, p = base.getPointAtLength(L), q = base.getPointAtLength(Math.min(total, L + 1));
+      const ang = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
+      plane.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${isNaN(ang) ? 90 : ang})`);
+      done.style.strokeDashoffset = total - L;
+      if (Math.abs(target - cur) > 0.0005) requestAnimationFrame(step); else ticking = false;
+    };
+    addEventListener("scroll", () => update(false), { passive: true });
+    addEventListener("resize", build);
+    tl.querySelectorAll("img").forEach((im) => im.addEventListener("load", build));
+    setTimeout(build, 50);
+  })();
+
   // ---- Sự kiện ----
   const toGCal = (ev) => {
     const d = new Date(ev.datetime), e = new Date(d.getTime() + 3 * 3600e3);

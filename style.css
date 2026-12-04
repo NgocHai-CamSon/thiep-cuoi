@@ -314,3 +314,13 @@ h2.title::after{content:"";display:block;width:120px;height:34px;margin:.3rem au
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .form label.field{display:block}
 .form label.field input,.form label.field select{display:block;width:100%;margin-top:.3rem}
+
+/* ===== Đường chỉ + máy bay giấy ở Chuyện tình ===== */
+.timeline::before,.tl-item::after{display:none !important}
+.tl-svg{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible;z-index:1}
+.tl-line{fill:none;stroke:#e3bfc8;stroke-width:1.6;stroke-dasharray:5 7}
+.tl-done{fill:none;stroke:#c97f92;stroke-width:2}
+.tl-plane{filter:drop-shadow(0 3px 4px rgba(201,127,146,.35))}
+.tl-item{position:relative;z-index:2}
+@media(max-width:700px){.timeline{padding-left:34px}}
+

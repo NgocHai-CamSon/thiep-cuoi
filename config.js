@@ -71,7 +71,7 @@ window.WEDDING = {
 
   // --- Xác nhận tham dự & sổ lưu bút ---
   // Dán URL Web App của Google Apps Script vào đây (xem HUONG-DAN.md). Để trống = chế độ demo.
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbzY7EPFoSlGYZWKgqJCIVxTS3ATCNRcFWy1VPKtB5C8x6oMyT1t6cZiB0uHIKsHtd31/exec",
 
   // Lời chúc mẫu hiển thị khi chưa kết nối Google Sheets
   sampleWishes: [

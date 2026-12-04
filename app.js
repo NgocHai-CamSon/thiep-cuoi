@@ -208,6 +208,7 @@
       if (!ticking) { ticking = true; requestAnimationFrame(step); }
     };
     const step = () => {
+      if (!total) { ticking = false; return; }   // đường bay chưa dựng xong
       cur += (target - cur) * 0.12;
       const L = cur * total, p = base.getPointAtLength(L), q = base.getPointAtLength(Math.min(total, L + 1));
       const ang = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;

@@ -215,7 +215,10 @@
       dotsBox.innerHTML = ""; const w = Math.min(7, n); let st = Math.max(0, Math.min(idx - 3, n - w));
       for (let i = st; i < st + w; i++) { const d = el("button", "cf-dot" + (i === idx ? " on" : "")); d.type = "button"; d.setAttribute("aria-label", "Ảnh " + (i + 1)); d.onclick = () => go(i); dotsBox.append(d); }
     };
-    const go = (i) => { idx = (i + n) % n; render(); };
+    // Tự chuyển ảnh mỗi 3 giây; khách thao tác thì đếm lại 3 giây; đang xem ảnh lớn thì tạm dừng
+    let auto = null;
+    const restart = () => { clearInterval(auto); auto = setInterval(() => { if (lb.hidden && !document.hidden) { idx = (idx + 1) % n; render(); } }, 3000); };
+    const go = (i) => { idx = (i + n) % n; render(); restart(); };
     $("cf-prev").onclick = () => go(idx - 1);
     $("cf-next").onclick = () => go(idx + 1);
     // kéo / vuốt
@@ -227,7 +230,7 @@
     box.addEventListener("mousedown", (e) => down(e.clientX));
     addEventListener("mouseup", (e) => up(e.clientX));
     addEventListener("keydown", (e) => { if (lb.hidden === false) return; if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); });
-    render();
+    render(); restart();
   })();
 
   // ---- Mừng cưới: 2 bao lì xì, bấm để xem tài khoản ----

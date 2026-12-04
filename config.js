@@ -6,17 +6,17 @@ window.WEDDING = {
   // --- Cô dâu & chú rể ---
   groom: {
     name: "Ngọc Hải",
-    fullName: "Ngọc Hải",
+    fullName: "Lê Ngọc Hải",
     photo: "groom.jpg",
     bio: "Chú bộ đội – vững vàng, chu đáo và luôn là chỗ dựa bình yên.",
-    parents: { father: "Ông Nguyễn Văn An", mother: "Bà Trần Thị Bình", address: "Cầu Giấy, Hà Nội" }
+    parents: { father: "Ông Lê Duy Thi", mother: "Bà Phạm Thị Luyến", address: "Tiền Hải – Hưng Yên" }
   },
   bride: {
     name: "Cẩm Sơn",
     fullName: "Cẩm Sơn",
     photo: "bride.jpg",
     bio: "Cô giáo – dịu dàng, yêu trẻ và luôn mang đến nụ cười.",
-    parents: { father: "Ông Lê Văn Cường", mother: "Bà Phạm Thị Dung", address: "Nam Định" }
+    parents: { father: "Ông Lê Văn Cường", mother: "Bà Phạm Thị Dung", address: "Tiền Hải – Hưng Yên" }
   },
 
   // Ngày cưới chính (dùng cho bìa thiệp & đếm ngược nếu link không có ?le=)
@@ -33,8 +33,8 @@ window.WEDDING = {
       datetime: "2027-01-01T11:00:00+07:00",
       lunar: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà gái",
-      address: "Số 12 đường Trần Hưng Đạo, TP. Nam Định",
-      mapQuery: "Trần Hưng Đạo, Nam Định"
+      address: "Xóm 2, thôn Lê Lợi, xã Tiền Hải, tỉnh Hưng Yên",
+      mapQuery: "Thôn Lê Lợi, Tiền Hải, Hưng Yên"
     },
     "nha-trai": {
       title: "Tiệc Cưới Nhà Trai",
@@ -42,8 +42,8 @@ window.WEDDING = {
       datetime: "2027-01-01T11:00:00+07:00",
       lunar: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà trai",
-      address: "Số 45 ngõ 68 Cầu Giấy, Hà Nội",
-      mapQuery: "Cầu Giấy, Hà Nội"
+      address: "Xóm 2, thôn Lê Lợi, xã Tiền Hải, tỉnh Hưng Yên",
+      mapQuery: "Thôn Lê Lợi, Tiền Hải, Hưng Yên"
     }
   },
   dressCode: "Gợi ý trang phục: tông trắng – hồng pastel",
@@ -62,8 +62,8 @@ window.WEDDING = {
   // --- Mừng cưới ---
   // useVietQR = true: tự sinh mã QR từ số tài khoản (dịch vụ img.vietqr.io). false: dùng ảnh qrImage.
   gift: [
-    { label: "Mừng cưới chú rể", bank: "Vietcombank", bankCode: "VCB", account: "0000000000", owner: "NGUYEN DUC MINH", qrImage: "qr-groom.png", useVietQR: false },
-    { label: "Mừng cưới cô dâu", bank: "Techcombank", bankCode: "TCB", account: "1111111111", owner: "LE NGOC HA",      qrImage: "qr-bride.png", useVietQR: false }
+    { label: "Mừng cưới chú rể", bank: "Vietcombank", bankCode: "VCB", account: "0000000000", owner: "LE NGOC HAI", qrImage: "qr-groom.png", useVietQR: false },
+    { label: "Mừng cưới cô dâu", bank: "Techcombank", bankCode: "TCB", account: "1111111111", owner: "CAM SON",      qrImage: "qr-bride.png", useVietQR: false }
   ],
 
   // --- Nhạc nền (để trống "" nếu không dùng) ---

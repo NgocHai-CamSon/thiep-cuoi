@@ -170,6 +170,30 @@
       .finally(() => (btn.disabled = false));
   });
 
+
+  // ---- Cánh sen rơi nhẹ ----
+  (function petals() {
+    const svg = (c1, c2) => `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c1}'/><stop offset='1' stop-color='${c2}'/></linearGradient></defs><path d='M20 0C35 17 38 41 20 60 2 41 5 17 20 0z' fill='url(%23g)'/><path d='M20 8v46' stroke='${c2}' stroke-width='.8' opacity='.45'/></svg>`;
+    const colors = [["#fff6f8", "#f2a7b8"], ["#fde4ea", "#e88aa1"], ["#ffffff", "#f6c1cd"]];
+    const box = document.createElement("div"); box.className = "petals"; box.setAttribute("aria-hidden", "true");
+    const n = window.innerWidth < 600 ? 12 : 20;
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("div"); p.className = "petal";
+      const [c1, c2] = colors[i % colors.length];
+      const petal = document.createElement("i");
+      petal.style.backgroundImage = `url("data:image/svg+xml,${svg(c1, c2).replace(/#/g, "%23")}")`;
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.setProperty("--s", 10 + Math.random() * 12 + "px");
+      p.style.setProperty("--d", 11 + Math.random() * 9 + "s");
+      p.style.setProperty("--delay", -Math.random() * 20 + "s");
+      p.style.setProperty("--x", (Math.random() * 160 - 80) + "px");
+      p.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
+      p.appendChild(petal);
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+  })();
+
   // ---- Hiệu ứng hiện dần khi cuộn ----
   const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((s) => io.observe(s));

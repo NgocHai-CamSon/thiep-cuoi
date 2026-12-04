@@ -117,59 +117,113 @@
   });
   lb.addEventListener("click", () => (lb.hidden = true));
 
-  // ---- Mừng cưới ----
+  // ---- Mừng cưới: 2 bao lì xì, bấm để xem tài khoản ----
+  const lixiSvg = `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="lx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5394d"/><stop offset="1" stop-color="#b8142b"/></linearGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#d9a441"/></linearGradient></defs>
+    <rect x="6" y="6" width="108" height="148" rx="12" fill="url(#lx)"/>
+    <path class="flap" d="M6 18a12 12 0 0 1 12-12h84a12 12 0 0 1 12 12v22L60 70 6 40z" fill="#d42a40"/>
+    <path d="M6 40l54 30 54-30" fill="none" stroke="url(#lg)" stroke-width="2"/>
+    <circle cx="60" cy="72" r="18" fill="url(#lg)"/>
+    <text x="60" y="80" text-anchor="middle" font-size="20" font-weight="700" fill="#b8142b" font-family="serif">囍</text>
+    <g fill="none" stroke="url(#lg)" stroke-width="1.4" opacity=".9"><path d="M40 118c6-10 14-14 20-14s14 4 20 14"/><path d="M48 128c4-6 8-8 12-8s8 2 12 8"/><circle cx="60" cy="138" r="2.5" fill="#ffe7a3"/></g>
+    <rect x="12" y="12" width="96" height="136" rx="9" fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-dasharray="3 4"/>
+  </svg>`;
+  const modal = el("div", "gift-modal"); modal.hidden = true;
+  modal.innerHTML = '<div class="gift-box card"><button class="gm-close" aria-label="Đóng">×</button><div class="gm-body"></div></div>';
+  document.body.append(modal);
+  const closeModal = () => (modal.hidden = true);
+  modal.addEventListener("click", (e) => { if (e.target === modal || e.target.classList.contains("gm-close")) closeModal(); });
   W.gift.forEach((g) => {
-    const card = el("div", "card gift");
-    const qr = el("img", "qr"); qr.alt = "Mã QR " + g.bank;
-    qr.src = g.useVietQR
-      ? `https://img.vietqr.io/image/${g.bankCode}-${g.account}-compact2.png?accountName=${encodeURIComponent(g.owner)}&addInfo=${encodeURIComponent("Mung cuoi " + names)}`
-      : g.qrImage;
-    const acc = el("p", "acc", g.account);
-    card.append(el("h3", null, g.label), qr, el("p", null, g.bank), acc, el("p", null, g.owner));
-    const act = el("div", "actions");
-    const b1 = el("button", "btn-o", "Hiện mã QR");
-    b1.onclick = () => { card.classList.toggle("show"); b1.textContent = card.classList.contains("show") ? "Ẩn mã QR" : "Hiện mã QR"; };
-    const b2 = el("button", "btn-o", "Sao chép STK");
-    b2.onclick = () => navigator.clipboard.writeText(g.account).then(() => toast("Đã sao chép số tài khoản"), () => toast(g.account));
-    act.append(b1, b2); card.append(act);
-    $("gifts").append(card);
+    const btn = el("button", "lixi"); btn.type = "button"; btn.setAttribute("aria-label", g.label);
+    btn.innerHTML = lixiSvg; btn.append(el("span", "lixi-label", g.label), el("span", "lixi-hint", "Chạm để mở"));
+    btn.addEventListener("click", () => {
+      btn.classList.add("opening");
+      setTimeout(() => {
+        btn.classList.remove("opening");
+        const body = modal.querySelector(".gm-body"); body.innerHTML = "";
+        const qr = el("img", "qr"); qr.alt = "Mã QR " + g.bank;
+        qr.src = g.useVietQR
+          ? `https://img.vietqr.io/image/${g.bankCode}-${g.account}-compact2.png?accountName=${encodeURIComponent(g.owner)}&addInfo=${encodeURIComponent("Mung cuoi " + names)}`
+          : g.qrImage;
+        const copy = el("button", "btn", "Sao chép số tài khoản");
+        copy.onclick = () => navigator.clipboard.writeText(g.account).then(() => toast("Đã sao chép số tài khoản"), () => toast(g.account));
+        body.append(el("h3", null, g.label), qr, el("p", "bank", g.bank), el("p", "acc", g.account), el("p", "owner", g.owner), copy);
+        modal.hidden = false;
+      }, 450);
+    });
+    $("gifts").append(btn);
   });
 
-  // ---- Sổ lưu bút ----
+  // ---- Sổ lưu bút: 3 lời chúc ý nghĩa gần nhất ----
+  const meaningful = (w) => w && w.message && w.message.trim().length >= 12;
   const renderWishes = (list) => {
     const box = $("wishes"); box.innerHTML = "";
-    if (!list.length) { box.append(el("p", "sub", "Hãy là người đầu tiên gửi lời chúc!")); return; }
-    list.forEach((w) => {
+    const top = list.filter(meaningful).slice(0, 3);
+    if (!top.length) { box.append(el("p", "sub", "Hãy là người đầu tiên gửi lời chúc!")); return; }
+    top.forEach((w) => {
       const d = el("div", "wish"); d.append(el("b", null, w.name), el("p", null, w.message)); box.append(d);
     });
   };
   const loadWishes = () => {
     if (!W.rsvpEndpoint) return renderWishes(W.sampleWishes || []);
     fetch(W.rsvpEndpoint + "?action=wishes").then((r) => r.json())
-      .then((data) => renderWishes((data || []).filter((w) => w.message)))
+      .then((data) => renderWishes(data || []))
       .catch(() => renderWishes(W.sampleWishes || []));
   };
   loadWishes();
 
+  // ---- Lịch sử xác nhận trên máy này ----
+  const STORE = "rsvp-history-" + location.pathname;
+  const getHist = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { return []; } };
+  const setHist = (h) => { try { localStorage.setItem(STORE, JSON.stringify(h)); } catch (e) {} };
+  const renderHist = () => {
+    const box = $("rsvp-history"), h = getHist(); box.innerHTML = "";
+    if (!h.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.append(el("h4", null, "Bạn đã xác nhận trước đó"));
+    h.slice().reverse().forEach((r, i) => {
+      const it = el("div", "hist-item" + (i === 0 ? " latest" : ""));
+      it.append(el("p", "hist-time", (i === 0 ? "Mới nhất · " : "") + r.time));
+      it.append(el("p", null, `${r.name} – ${r.attend === "Có" ? "Sẽ tham dự" : "Không tham dự được"}${r.attend === "Có" ? ` · ${r.guests} người` : ""} · Khách ${r.side.toLowerCase()}`));
+      if (r.message) it.append(el("p", "hist-msg", "“" + r.message + "”"));
+      box.append(it);
+    });
+    const edit = el("button", "btn-o", "Sửa thông tin xác nhận");
+    edit.onclick = () => { fillForm(h[h.length - 1]); $("f-name").focus(); };
+    box.append(edit);
+  };
+  const form = $("rsvp-form");
+  const fillForm = (r) => {
+    if (!r) return;
+    form.elements.name.value = r.name; form.elements.attend.value = r.attend;
+    form.elements.guests.value = r.guests; form.elements.side.value = r.side; form.elements.message.value = r.message || "";
+  };
+  renderHist();
+  if (getHist().length) fillForm(getHist()[getHist().length - 1]);
+
   // ---- Xác nhận tham dự ----
-  $("rsvp-form").addEventListener("submit", (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const form = e.target, msg = $("form-msg"), btn = $("rsvp-btn");
+    const msg = $("form-msg"), btn = $("rsvp-btn");
     const data = new URLSearchParams(new FormData(form));
     data.append("invitedAs", guest);
+    const rec = { name: data.get("name"), attend: data.get("attend"), guests: data.get("guests"), side: data.get("side"), message: data.get("message"),
+      time: new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }) };
+    const saveLocal = () => { const h = getHist(); h.push(rec); setHist(h.slice(-10)); renderHist(); };
     if (!W.rsvpEndpoint) {
       msg.className = "form-msg ok";
       msg.textContent = "(Chế độ demo) Cảm ơn bạn! Khi kết nối Google Sheets, dữ liệu sẽ được lưu lại.";
-      const m = data.get("message"); if (m) { const list = [{ name: data.get("name"), message: m }, ...(W.sampleWishes || [])]; W.sampleWishes = list; renderWishes(list); }
-      form.reset(); return;
+      saveLocal();
+      if (rec.message) { W.sampleWishes = [{ name: rec.name, message: rec.message }, ...(W.sampleWishes || [])]; renderWishes(W.sampleWishes); }
+      return;
     }
     btn.disabled = true; msg.className = "form-msg"; msg.textContent = "Đang gửi…";
     fetch(W.rsvpEndpoint, { method: "POST", mode: "no-cors", body: data })
-      .then(() => { msg.className = "form-msg ok"; msg.textContent = "Cảm ơn bạn đã xác nhận! ❤"; form.reset(); setTimeout(loadWishes, 1500); })
+      .then(() => { msg.className = "form-msg ok"; msg.textContent = "Cảm ơn bạn đã xác nhận! ❤"; saveLocal(); setTimeout(loadWishes, 1500); })
       .catch(() => { msg.className = "form-msg err"; msg.textContent = "Gửi chưa được, bạn thử lại giúp mình nhé."; })
       .finally(() => (btn.disabled = false));
   });
-
 
   // ---- Cánh sen rơi nhẹ ----
   (function petals() {

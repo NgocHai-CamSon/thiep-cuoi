@@ -3,9 +3,10 @@
  * Cách dùng: xem mục 4 trong HUONG-DAN.md
  */
 const SHEET_NAME = 'RSVP';
+const SPREADSHEET_ID = '16WveLaimVA32E07hCaF9-jdeTCumVciE7BMZ0ciilDM'; // file "Khách mời đám cưới"
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);

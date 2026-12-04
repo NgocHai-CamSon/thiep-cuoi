@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo link mời theo tên khách</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#333}
+h1{font-size:1.4rem}label{display:block;margin:1rem 0 .3rem;font-weight:600}
+input,select,textarea{width:100%;padding:.6rem;font:inherit;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+textarea{height:160px}button{margin-top:1rem;padding:.6rem 1.2rem;border:0;border-radius:8px;background:#b5838d;color:#fff;font:inherit;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}td,th{border:1px solid #ddd;padding:.4rem;text-align:left;word-break:break-all}
+.hint{color:#777;font-size:.85rem}
+</style></head><body>
+<h1>Tạo link mời theo tên khách</h1>
+<label>Địa chỉ trang thiệp</label>
+<input id="base" placeholder="https://ten-ban.github.io/thiep-cuoi/">
+<p class="hint">Tự điền sẵn nếu file này nằm cùng thư mục với thiệp trên GitHub Pages.</p>
+<label>Sự kiện</label>
+<select id="le">
+  <option value="">Tất cả sự kiện</option>
+  <option value="vu-quy">Lễ Vu Quy (vu-quy)</option>
+  <option value="thanh-hon">Lễ Thành Hôn (thanh-hon)</option>
+  <option value="tiec-cuoi">Tiệc Cưới (tiec-cuoi)</option>
+</select>
+<label>Danh sách khách (mỗi dòng 1 tên)</label>
+<textarea id="names">Anh Nam và gia đình
+Chị Lan
+Các anh chị em phòng Kỹ thuật</textarea>
+<button id="go">Tạo link</button>
+<button id="copy">Sao chép tất cả (dán vào Excel)</button>
+<table id="out"></table>
+<script>
+const base=document.getElementById('base');
+base.value=location.href.replace(/tao-link\.html.*$/,'');
+const make=()=>{
+  const b=base.value.trim(), le=document.getElementById('le').value;
+  return document.getElementById('names').value.split('\n').map(s=>s.trim()).filter(Boolean).map(n=>{
+    const q=new URLSearchParams(); if(le)q.set('le',le); q.set('to',n);
+    return [n, b+'?'+q.toString().replace(/\+/g,'%20')];
+  });
+};
+const out=document.getElementById('out');
+document.getElementById('go').onclick=()=>{
+  out.innerHTML='<tr><th>Khách</th><th>Link</th></tr>';
+  make().forEach(([n,l])=>{const tr=out.insertRow();tr.insertCell().textContent=n;const a=document.createElement('a');a.href=l;a.target='_blank';a.textContent=l;tr.insertCell().append(a);});
+};
+document.getElementById('copy').onclick=()=>{
+  navigator.clipboard.writeText(make().map(r=>r.join('\t')).join('\n')).then(()=>alert('Đã sao chép! Dán vào Excel/Google Sheets.'));
+};
+</script>
+</body></html>

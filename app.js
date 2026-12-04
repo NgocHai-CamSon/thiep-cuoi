@@ -32,7 +32,8 @@
   $("ann-groom").textContent = W.groom.fullName;
   $("ann-bride").textContent = W.bride.fullName;
   $("guest-inline").textContent = guest;
-  $("f-name").value = params.get("to") ? guest : "";
+  // Link mời theo nhóm (vd: "Các Thủ trưởng…") nên KHÔNG điền sẵn tên – khách tự nhập tên mình.
+  if (currentEvent) { const sel = document.querySelector('select[name="side"]'); if (sel) sel.value = currentEvent.side; }
   $("f-event").value = eventKey || "";
   ["groom", "bride"].forEach((k) => {
     $(`${k}-photo`).src = W[k].photo;

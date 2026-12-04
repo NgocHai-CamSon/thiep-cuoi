@@ -35,7 +35,7 @@ section{max-width:960px;margin:0 auto;padding:4.5rem 1.2rem}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* Hero */
-.hero{height:92vh;min-height:480px;background-size:cover;background-position:center;position:relative}
+.hero{height:92vh;min-height:480px;background-size:cover;background-position:center 22%;position:relative}
 .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;background:linear-gradient(to bottom,rgba(0,0,0,0) 40%,rgba(0,0,0,.45));color:#fff;text-align:center}
 .hero-small{letter-spacing:5px;text-transform:uppercase;font-size:.85rem}
 .hero h1{font-size:clamp(2.8rem,8vw,4.8rem);line-height:1.15}
@@ -72,7 +72,7 @@ section{max-width:960px;margin:0 auto;padding:4.5rem 1.2rem}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#e8cfcf}
 .tl-item{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;position:relative}
 .tl-item::after{content:"❤";position:absolute;left:50%;top:1rem;transform:translateX(-50%);color:var(--main);background:var(--light);padding:2px}
-.tl-item img{border-radius:14px;height:200px;width:100%;object-fit:cover}
+.tl-item img{border-radius:14px;height:240px;width:100%;object-fit:cover;object-position:center 18%}
 .tl-item .tl-text{align-self:center}
 .tl-item:nth-child(even) .tl-photo{order:2}
 .tl-time{color:var(--gold);font-weight:600;font-size:.9rem}

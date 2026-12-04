@@ -5,54 +5,45 @@
 window.WEDDING = {
   // --- Cô dâu & chú rể ---
   groom: {
-    name: "Đức Minh",
-    fullName: "Nguyễn Đức Minh",
+    name: "Ngọc Hải",
+    fullName: "Ngọc Hải",
     photo: "groom.jpg",
-    bio: "Kỹ sư phần mềm, mê cà phê sáng và những chuyến đi xa.",
+    bio: "Chú bộ đội – vững vàng, chu đáo và luôn là chỗ dựa bình yên.",
     parents: { father: "Ông Nguyễn Văn An", mother: "Bà Trần Thị Bình", address: "Cầu Giấy, Hà Nội" }
   },
   bride: {
-    name: "Ngọc Hà",
-    fullName: "Lê Ngọc Hà",
+    name: "Cẩm Sơn",
+    fullName: "Cẩm Sơn",
     photo: "bride.jpg",
-    bio: "Cô giáo tiểu học, thích nấu ăn và chụp ảnh.",
+    bio: "Cô giáo – dịu dàng, yêu trẻ và luôn mang đến nụ cười.",
     parents: { father: "Ông Lê Văn Cường", mother: "Bà Phạm Thị Dung", address: "Nam Định" }
   },
 
   // Ngày cưới chính (dùng cho bìa thiệp & đếm ngược nếu link không có ?le=)
-  mainDate: "2027-01-17T11:00:00+07:00",
+  mainDate: "2027-01-01T11:00:00+07:00",
   coverPhoto: "cover.jpg",
   quote: "Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
   quoteAuthor: "Antoine de Saint-Exupéry",
 
   // --- Các sự kiện. Khoá (vu-quy, thanh-hon, tiec-cuoi) dùng trong link: ?le=tiec-cuoi ---
   events: {
-    "vu-quy": {
-      title: "Lễ Vu Quy",
+    "nha-gai": {
+      title: "Tiệc Cưới Nhà Gái",
       side: "Nhà gái",
-      datetime: "2027-01-16T09:00:00+07:00",
-      lunar: "Nhằm ngày 09 tháng 12 năm Bính Ngọ",
+      datetime: "2027-01-01T11:00:00+07:00",
+      lunar: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà gái",
       address: "Số 12 đường Trần Hưng Đạo, TP. Nam Định",
       mapQuery: "Trần Hưng Đạo, Nam Định"
     },
-    "thanh-hon": {
-      title: "Lễ Thành Hôn",
+    "nha-trai": {
+      title: "Tiệc Cưới Nhà Trai",
       side: "Nhà trai",
-      datetime: "2027-01-17T08:30:00+07:00",
-      lunar: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
+      datetime: "2027-01-01T11:00:00+07:00",
+      lunar: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà trai",
       address: "Số 45 ngõ 68 Cầu Giấy, Hà Nội",
       mapQuery: "Cầu Giấy, Hà Nội"
-    },
-    "tiec-cuoi": {
-      title: "Tiệc Cưới",
-      side: "Nhà trai",
-      datetime: "2027-01-17T11:00:00+07:00",
-      lunar: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
-      place: "Trung tâm Tiệc cưới Hoa Sen – Sảnh Lotus",
-      address: "Số 1 Phạm Hùng, Nam Từ Liêm, Hà Nội",
-      mapQuery: "Phạm Hùng, Nam Từ Liêm, Hà Nội"
     }
   },
   dressCode: "Gợi ý trang phục: tông trắng – hồng pastel",
@@ -76,7 +67,7 @@ window.WEDDING = {
   ],
 
   // --- Nhạc nền (để trống "" nếu không dùng) ---
-  music: "",   // ví dụ: "music/nhac-nen.mp3"
+  music: "nhac-nen.mp3",   // tải file nhạc lên repo với đúng tên này; chưa có file thì nút nhạc tự ẩn
 
   // --- Xác nhận tham dự & sổ lưu bút ---
   // Dán URL Web App của Google Apps Script vào đây (xem HUONG-DAN.md). Để trống = chế độ demo.

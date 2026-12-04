@@ -56,7 +56,8 @@
     audio.play().then(() => mbtn.classList.add("playing")).catch(() => {});
   }
   if (W.music) {
-    audio.src = W.music; mbtn.hidden = false;
+    audio.preload = "auto"; audio.src = W.music; mbtn.hidden = false;
+    audio.addEventListener("error", () => { mbtn.hidden = true; }); // chưa có file nhạc thì ẩn nút
     mbtn.addEventListener("click", () => {
       if (audio.paused) playMusic(); else { audio.pause(); mbtn.classList.remove("playing"); }
     });

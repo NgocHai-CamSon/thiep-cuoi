@@ -86,19 +86,41 @@
   $("open-btn").addEventListener("click", openCard);
   if (location.hash) envelope.remove(); // link có #gift, #rsvp… thì vào thẳng mục đó
 
-  // ---- Nhạc ----
+  // ---- Nhạc nền: YouTube (điệp khúc, lặp lại) hoặc file mp3 ----
   const audio = $("bgm"), mbtn = $("music-btn");
+  const YT_CFG = W.youtube && W.youtube.id ? W.youtube : null;
+  let ytPlayer = null, ytReady = false, wantPlay = false;
+  const setPlaying = (on) => mbtn.classList.toggle("playing", on);
   function playMusic() {
+    if (YT_CFG) { wantPlay = true; if (ytReady) { ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); } return; }
     if (!W.music) return;
-    audio.play().then(() => mbtn.classList.add("playing")).catch(() => {});
+    audio.play().then(() => setPlaying(true)).catch(() => {});
   }
-  if (W.music) {
+  function pauseMusic() { if (YT_CFG) { wantPlay = false; ytReady && ytPlayer.pauseVideo(); } else { audio.pause(); } setPlaying(false); }
+  const isPlaying = () => (YT_CFG ? ytReady && ytPlayer.getPlayerState() === 1 : !audio.paused);
+  if (YT_CFG) {
+    mbtn.hidden = false;
+    const wrap = el("div", "yt-mini"); wrap.innerHTML = '<div id="yt-player"></div>'; document.body.append(wrap);
+    window.onYouTubeIframeAPIReady = () => {
+      ytPlayer = new YT.Player("yt-player", {
+        width: 160, height: 90, videoId: YT_CFG.id,
+        playerVars: { start: YT_CFG.start || 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1 },
+        events: {
+          onReady: () => { ytReady = true; if (wantPlay) playMusic(); },
+          onStateChange: (ev) => {
+            setPlaying(ev.data === 1);
+            if (ev.data === 0) { ytPlayer.seekTo(YT_CFG.start || 0, true); ytPlayer.playVideo(); } // hết bài -> quay lại điệp khúc
+          }
+        }
+      });
+      if (YT_CFG.end) setInterval(() => { if (ytReady && ytPlayer.getCurrentTime() >= YT_CFG.end) ytPlayer.seekTo(YT_CFG.start || 0, true); }, 500);
+    };
+    const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.append(tag);
+  } else if (W.music) {
     audio.preload = "auto"; audio.src = W.music; mbtn.hidden = false;
-    audio.addEventListener("error", () => { mbtn.hidden = true; }); // chưa có file nhạc thì ẩn nút
-    mbtn.addEventListener("click", () => {
-      if (audio.paused) playMusic(); else { audio.pause(); mbtn.classList.remove("playing"); }
-    });
+    audio.addEventListener("error", () => { mbtn.hidden = true; });
   }
+  mbtn.addEventListener("click", () => (isPlaying() ? pauseMusic() : playMusic()));
 
   // ---- Đếm ngược ----
   $("cd-label").textContent = `${currentEvent ? currentEvent.title : "Ngày cưới"} – ${fmtTime(mainDate)} ${DAYS[mainDate.getDay()]}, ${fmtDate(mainDate)}`;

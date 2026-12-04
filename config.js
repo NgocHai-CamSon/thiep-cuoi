@@ -67,7 +67,9 @@ window.WEDDING = {
   ],
 
   // --- Nhạc nền (để trống "" nếu không dùng) ---
-  music: "nhac-nen.mp3",   // tải file nhạc lên repo với đúng tên này; chưa có file thì nút nhạc tự ẩn
+  music: "",   // file mp3 riêng (để trống khi dùng YouTube bên dưới)
+  // Nhạc nền từ YouTube: Canon In Love – Ariel Tsai. start/end = giây bắt đầu/kết thúc đoạn điệp khúc (lặp lại liên tục)
+  youtube: { id: "dQxKgELNZ7w", start: 60, end: 0 },
 
   // --- Xác nhận tham dự & sổ lưu bút ---
   // Dán URL Web App của Google Apps Script vào đây (xem HUONG-DAN.md). Để trống = chế độ demo.

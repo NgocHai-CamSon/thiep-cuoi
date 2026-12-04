@@ -263,3 +263,7 @@ h2.title::after{content:"";display:block;width:120px;height:34px;margin:.3rem au
 .plane-sky{container-type:inline-size}
 .plane{animation-name:fly}
 @media(prefers-reduced-motion:reduce){.plane,.veil .v{animation:none}}
+
+/* Trình phát YouTube nhỏ góc dưới trái */
+.yt-mini{position:fixed;left:12px;bottom:12px;z-index:60;width:120px;height:68px;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.2);border:2px solid #fff;opacity:.92}
+.yt-mini iframe{width:100%;height:100%;display:block}

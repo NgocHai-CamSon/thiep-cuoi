@@ -18,12 +18,18 @@
   document.title = `Thiệp cưới ${names}`;
 
   // ---- Bìa & thông tin chung ----
-  $("env-names").textContent = names;
-  $("env-date").textContent = fmtDate(mainDate);
+  const initial = (n) => n.trim().split(/\s+/).pop().charAt(0).toUpperCase();
+  $("monogram").innerHTML = `<span>${initial(W.groom.name)}</span><em>&amp;</em><span>${initial(W.bride.name)}</span>`;
+  $("env-groom").textContent = W.groom.name;
+  $("env-bride").textContent = W.bride.name;
+  $("env-bg").style.backgroundImage = `url('${W.coverPhoto}')`;
+  $("env-date").textContent = fmtDate(mainDate).replace(/\./g, " · ");
   $("env-guest").textContent = guest;
   $("hero-names").textContent = names;
   $("hero-date").textContent = fmtDate(mainDate);
-  document.querySelector(".hero").style.backgroundImage = `url('${W.coverPhoto}')`;
+  // Dải ảnh chạy từ phải qua trái (nhân đôi để chạy liên tục)
+  const strip = [W.coverPhoto, ...W.album.filter((x) => x !== W.coverPhoto)];
+  [...strip, ...strip].forEach((src) => { const im = el("img"); im.src = src; im.alt = ""; $("marquee").append(im); });
   $("quote").textContent = `“${W.quote}”`;
   $("quote-author").textContent = W.quoteAuthor ? `— ${W.quoteAuthor}` : "";
   const parents = (p) => `${p.father}\n${p.mother}\n${p.address}`;

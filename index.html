@@ -11,22 +11,27 @@
 <meta property="og:image" content="cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
 <!-- Màn bìa (mở thiệp) -->
 <div id="envelope" class="envelope">
-  <div class="env-inner">
-    <p class="env-small">Thiệp mời cưới</p>
-    <h1 class="script" id="env-names"></h1>
+  <div class="env-bg" id="env-bg"></div>
+  <div class="env-card">
+    <p class="env-small">The Wedding Of</p>
+    <div class="monogram" id="monogram"></div>
+    <h1 class="env-names"><span id="env-groom"></span><em>&amp;</em><span id="env-bride"></span></h1>
     <p class="env-date" id="env-date"></p>
-    <div class="env-guest">
-      <span>Trân trọng kính mời</span>
-      <strong id="env-guest"></strong>
-    </div>
-    <button id="open-btn" class="btn">Mở thiệp</button>
+    <div class="env-line"></div>
+    <p class="env-invite">Trân trọng kính mời</p>
+    <p class="env-guest" id="env-guest"></p>
+    <div class="env-line"></div>
+    <button id="open-btn" class="open-btn" aria-label="Mở thiệp">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      Mở thiệp
+    </button>
   </div>
 </div>
 
@@ -39,6 +44,7 @@
 <audio id="bgm" loop preload="none"></audio>
 
 <header id="home" class="hero">
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
   <div class="hero-overlay">
     <p class="hero-small">The Wedding Of</p>
     <h1 class="script" id="hero-names"></h1>
@@ -126,16 +132,47 @@
   <div class="gifts" id="gifts"></div>
 </section>
 
-<footer class="thanks reveal">
-  <h2 class="script">Thank you!</h2>
-  <p id="thank-text"></p>
-  <p class="script sign" id="sign"></p>
+<footer class="thanks">
+  <div class="thanks-art" aria-hidden="true">
+    <svg viewBox="0 0 400 285" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#c9a15a"/><stop offset="1" stop-color="#f1d28d"/></linearGradient>
+        <linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4c9d3"/></linearGradient>
+      </defs>
+      <!-- đôi guốc cưới -->
+      <g transform="translate(18 120)">
+        <path d="M6 96c22 2 46-6 64-24 18-18 34-30 58-28 22 2 34-10 46-34l8 4c-6 24-10 46-10 78h-8c0-14-4-22-14-22-24 0-44 14-64 26-18 10-44 12-80 6z" fill="url(#pearl)" stroke="#c97f92" stroke-width="2"/>
+        <path d="M162 86l4 44h-6l-6-40" fill="#e8b4c0" stroke="#c97f92" stroke-width="1.6"/>
+        <path d="M60 76c10 4 22 4 30-2" fill="none" stroke="#c97f92" stroke-width="1.4"/>
+        <circle cx="74" cy="70" r="6" fill="#f3b8c6" stroke="#c97f92"/>
+      </g>
+      <g transform="translate(90 150) scale(.86)">
+        <path d="M6 96c22 2 46-6 64-24 18-18 34-30 58-28 22 2 34-10 46-34l8 4c-6 24-10 46-10 78h-8c0-14-4-22-14-22-24 0-44 14-64 26-18 10-44 12-80 6z" fill="url(#pearl)" stroke="#c97f92" stroke-width="2"/>
+        <path d="M162 86l4 44h-6l-6-40" fill="#e8b4c0" stroke="#c97f92" stroke-width="1.6"/>
+        <circle cx="74" cy="70" r="6" fill="#f3b8c6" stroke="#c97f92"/>
+      </g>
+      <!-- hai chiếc nhẫn -->
+      <g transform="translate(300 175)">
+        <ellipse cx="-22" cy="0" rx="34" ry="34" fill="none" stroke="url(#gold)" stroke-width="7"/>
+        <ellipse cx="22" cy="8" rx="30" ry="30" fill="none" stroke="url(#gold)" stroke-width="6"/>
+        <path d="M-32-40l10-12 10 12-10 8z" fill="#ffffff" stroke="#c9a15a" stroke-width="1.4"/>
+        <path d="M-22-52v20M-32-40h20" stroke="#e9d6a6" stroke-width=".8"/>
+      </g>
+      <g fill="#f3b8c6" opacity=".8"><circle cx="250" cy="110" r="3"/><circle cx="350" cy="120" r="2"/><circle cx="230" cy="220" r="2.5"/></g>
+    </svg>
+  </div>
+  <div class="thanks-card">
+    <h2 class="script">Thank you!</h2>
+    <p class="thanks-lead">Cảm ơn bạn đã dành thời gian ghé thăm và chung vui cùng chúng mình.</p>
+    <p id="thank-text"></p>
+    <p class="script sign" id="sign"></p>
+  </div>
 </footer>
 
 <div id="lightbox" class="lightbox" hidden><img alt=""><button aria-label="Đóng">×</button></div>
 <div id="toast" class="toast"></div>
 
-<script src="config.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

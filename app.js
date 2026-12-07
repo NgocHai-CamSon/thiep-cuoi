@@ -23,10 +23,10 @@
   $("env-groom").textContent = W.groom.name;
   $("env-bride").textContent = W.bride.name;
   $("env-bg").style.backgroundImage = `url('${W.coverPhoto}')`;
-  $("env-date").textContent = fmtDate(mainDate).replace(/\./g, " · ");
+  $("env-date").textContent = W.dateText && !currentEvent ? W.dateText : fmtDate(mainDate).replace(/\./g, " · ");
   $("env-guest").textContent = guest;
   $("hero-names").textContent = names;
-  $("hero-date").textContent = fmtDate(mainDate);
+  $("hero-date").textContent = W.dateText && !currentEvent ? W.dateText : fmtDate(mainDate);
   // ---- Slider ảnh đầu trang: tự chạy phải -> trái, có chấm phân trang ----
   (function slider() {
     const photos = [W.coverPhoto, ...W.album.filter((x) => x !== W.coverPhoto)];
@@ -163,7 +163,9 @@
   // ---- Chuyện tình ----
   W.story.forEach((s) => {
     const item = el("div", "tl-item");
-    const ph = el("div", "tl-photo"); const img = el("img"); img.src = s.photo; img.alt = s.title; img.loading = "lazy"; ph.append(img);
+    const ph = el("div", "tl-photo"); const img = el("img"); img.alt = s.title; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+    if (s.fallback) img.onerror = () => { img.onerror = null; img.src = s.fallback; };
+    img.src = s.photo; ph.append(img);
     const tx = el("div", "tl-text");
     tx.append(el("p", "tl-time", s.time), el("h4", null, s.title), el("p", null, s.text));
     item.append(ph, tx); $("timeline").append(item);

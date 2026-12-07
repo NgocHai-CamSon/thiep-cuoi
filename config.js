@@ -13,14 +13,15 @@ window.WEDDING = {
   },
   bride: {
     name: "Cẩm Sơn",
-    fullName: "Cẩm Sơn",
+    fullName: "Nguyễn Thị Cẩm Sơn",
     photo: "bride.jpg",
     bio: "Cô giáo – dịu dàng, yêu trẻ và luôn mang đến nụ cười.",
-    parents: { father: "Ông Lê Văn Cường", mother: "Bà Phạm Thị Dung", address: "Tiền Hải – Hưng Yên" }
+    parents: { father: "Ông Nguyễn Anh Tuấn", mother: "Bà Phạm Thị Thanh", address: "Lạc Phượng – Hải Phòng" }
   },
 
   // Ngày cưới chính (dùng cho bìa thiệp & đếm ngược nếu link không có ?le=)
-  mainDate: "2027-01-01T11:00:00+07:00",
+  mainDate: "2027-01-02T11:00:00+07:00",
+  dateText: "02 – 03.01.2027",   // ngày hiển thị ở bìa thiệp
   coverPhoto: "cover.jpg",
   quote: "Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
   quoteAuthor: "Antoine de Saint-Exupéry",
@@ -30,30 +31,38 @@ window.WEDDING = {
     "nha-gai": {
       title: "Tiệc Cưới Nhà Gái",
       side: "Nhà gái",
-      datetime: "2027-01-01T11:00:00+07:00",
-      lunar: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
+      datetime: "2027-01-02T11:00:00+07:00",
+      lunar: "Nhằm ngày 25 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà gái",
-      address: "Xóm 2, thôn Lê Lợi, xã Tiền Hải, tỉnh Hưng Yên",
-      mapQuery: "Thôn Lê Lợi, Tiền Hải, Hưng Yên"
+      address: "Xóm Cửa Hàng, Thôn An Vĩnh, Xã Lạc Phượng, Thành phố Hải Phòng",
+      mapQuery: "Thôn An Vĩnh, Lạc Phượng, Hải Phòng"
     },
     "nha-trai": {
       title: "Tiệc Cưới Nhà Trai",
       side: "Nhà trai",
-      datetime: "2027-01-01T11:00:00+07:00",
-      lunar: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
+      datetime: "2027-01-03T11:00:00+07:00",
+      lunar: "Nhằm ngày 26 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà trai",
-      address: "Xóm 2, thôn Lê Lợi, xã Tiền Hải, tỉnh Hưng Yên",
+      address: "Xóm 2, Thôn Lê Lợi, Xã Tiền Hải, Tỉnh Hưng Yên",
       mapQuery: "Thôn Lê Lợi, Tiền Hải, Hưng Yên"
     }
   },
-  dressCode: "Gợi ý trang phục: tông trắng – hồng pastel",
+  dressCode: "Gợi ý trang phục (dresscode): tông màu be, kem, hồng pastel",
 
   // --- Chuyện tình ---
   story: [
-    { time: "Mùa xuân 2021", title: "Lần đầu gặp gỡ", text: "Gặp nhau trong một buổi workshop nhiếp ảnh ở Hồ Gươm.", photo: "story1.jpg" },
-    { time: "Mùa hè 2021",  title: "Hẹn hò",          text: "Buổi hẹn đầu tiên là ly cà phê trứng và một cơn mưa bất chợt.", photo: "story2.jpg" },
-    { time: "2022 – 2026",  title: "Những chuyến đi", text: "Đà Lạt, Hội An, Sa Pa… và rất nhiều kỷ niệm đáng nhớ.", photo: "story3.jpg" },
-    { time: "Mùa thu 2026", title: "Lời cầu hôn",     text: "Một chiếc nhẫn nhỏ và câu trả lời “Em đồng ý”.", photo: "story4.jpg" }
+    { time: "Mùa đông 2025", title: "Nhân duyên se lại",
+      text: "Có những mối nhân duyên được se lại bằng sự tin cậy và yêu thương từ chính người nhà. Câu chuyện của chúng mình bắt đầu từ lời mai mối của anh trai – cũng là người đồng nghiệp thân thiết của anh. Từ những dòng tin nhắn làm quen ngại ngùng, những buổi gặp gỡ đầu tiên, chúng mình dần nhận ra sự đồng điệu và chính thức ngỏ lời yêu vào một ngày đông năm 2025.",
+      photo: "https://lh3.googleusercontent.com/d/1ncHxJgq1IUWZs9eK8cOkYFjqyrZW5ypb=w1200", fallback: "story1.jpg" },
+    { time: "Hà Nội – Bắc Giang", title: "Những bước chân bên nhau",
+      text: "Tình yêu của hai đứa lớn lên qua những bước chân trên khắp nẻo đường. Đó là những buổi hẹn hò đầu tiên đầy thơ mộng giữa thủ đô Hà Nội vào những ngày trời đẹp nhất – nơi lưu giữ biết bao kỷ niệm khó quên của thanh xuân và những năm tháng vợ miệt mài học tập. Rồi cũng có những cuộc hẹn vội vã mà ngọt ngào ở Bắc Giang – nơi chồng gắn bó với công việc và những ngày công tác. Khoảng cách và bận rộn chẳng làm phai nhạt, mà chỉ khiến mỗi lần gặp lại thêm trân quý.",
+      photo: "https://lh3.googleusercontent.com/d/1223B-DOmnkPdZLVwp4Ka0WWtNlkt6ajV=w1200", fallback: "story2.jpg" },
+    { time: "Mùa thu 2026", title: "Lời cầu hôn",
+      text: "Mùa thu năm 2026 ghé qua, mang theo gió heo may dịu nhẹ và một lời cầu hôn chứa đựng cả sự chân thành, mở ra một trang mới cho cả hai.",
+      photo: "https://lh3.googleusercontent.com/d/1xnFJz1FgrGCwyRaWn0p4IYJLrMN8C_3A=w1200", fallback: "story3.jpg" },
+    { time: "02 – 03.01.2027", title: "Về chung một nhà",
+      text: "Và hôm nay, ngày 02 - 03 tháng 01 năm 2027, chúng mình chính thức về chung một nhà. Cảm ơn vì đã tìm thấy nhau, cùng đi qua những ngày nắng đẹp và sẵn sàng nắm tay nhau bước vào hành trình dài rộng phía trước.",
+      photo: "https://lh3.googleusercontent.com/d/1Z7SlMRbDGshw4t4y-jUcNF20wrmZ0IK9=w1200", fallback: "story4.jpg" }
   ],
 
   // --- Album ảnh ---
@@ -62,14 +71,14 @@ window.WEDDING = {
   // --- Mừng cưới ---
   // useVietQR = true: tự sinh mã QR từ số tài khoản (dịch vụ img.vietqr.io). false: dùng ảnh qrImage.
   gift: [
-    { label: "Mừng cưới chú rể", bank: "Vietcombank", bankCode: "VCB", account: "0000000000", owner: "LE NGOC HAI", qrImage: "qr-groom.png", useVietQR: false },
-    { label: "Mừng cưới cô dâu", bank: "Techcombank", bankCode: "TCB", account: "1111111111", owner: "CAM SON",      qrImage: "qr-bride.png", useVietQR: false }
+    { label: "Mừng cưới chú rể", bank: "MB Bank", bankCode: "MB", account: "199820061998", owner: "LE NGOC HAI", qrImage: "qr-groom.png", useVietQR: true },
+    { label: "Mừng cưới cô dâu", bank: "BIDV", bankCode: "BIDV", account: "2120772136", owner: "NGUYEN THI CAM SON", qrImage: "qr-bride.png", useVietQR: true }
   ],
 
   // --- Nhạc nền (để trống "" nếu không dùng) ---
   music: "",   // file mp3 riêng (để trống khi dùng YouTube bên dưới)
-  // Nhạc nền từ YouTube: Canon In Love – Ariel Tsai. start/end = giây bắt đầu/kết thúc đoạn điệp khúc (lặp lại liên tục)
-  youtube: { id: "dQxKgELNZ7w", start: 60, end: 0 },
+  // Nhạc nền từ YouTube. start/end = giây bắt đầu/kết thúc đoạn điệp khúc (lặp lại liên tục)
+  youtube: { id: "JgTZvDbaTtg", start: 0, end: 0 },   // "một đời" – 14 Casper & Bon Nghiêm (feat. buitruonglinh)
 
   // --- Xác nhận tham dự & sổ lưu bút ---
   // Dán URL Web App của Google Apps Script vào đây (xem HUONG-DAN.md). Để trống = chế độ demo.

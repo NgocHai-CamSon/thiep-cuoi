@@ -150,6 +150,41 @@
   mbtn.addEventListener("click", () => (soundOn ? stopMusic() : playMusic()));
 
   // ---- Đếm ngược ----
+  // ---- Lịch tháng cưới (đánh dấu ngày bằng trái tim) ----
+  (function weddingCalendar() {
+    const box = $("wcal"); if (!box) return;
+    const st = document.createElement("style");
+    st.textContent = `
+.wcal{max-width:460px;margin:1.2rem auto 1.8rem;padding:1.6rem 1.2rem 1.4rem;background:rgba(255,255,255,.75);border-radius:20px;box-shadow:0 6px 24px rgba(109,76,85,.08);text-align:center}
+.wcal-head{position:relative;line-height:1;margin-bottom:1.3rem}
+.wcal-year{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(3.6rem,17vw,5.4rem);color:var(--dark);letter-spacing:2px}
+.wcal-month{position:absolute;left:50%;bottom:-.55em;transform:translateX(-50%) rotate(-6deg);font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(2.2rem,10vw,3.2rem);color:var(--main);white-space:nowrap;text-shadow:0 0 6px #fff,0 0 2px #fff}
+.wcal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.55rem;margin-top:1.8rem;font-family:"Cormorant Garamond",serif;color:var(--text)}
+.wcal-grid .wd{font-family:"Playfair Display",serif;font-weight:700;font-size:.82rem;color:var(--dark);margin-bottom:.3rem;white-space:nowrap}
+.wcal-grid .d{position:relative;font-size:1.08rem;height:2rem;display:flex;align-items:center;justify-content:center}
+.wcal-grid .d.on{color:var(--dark);font-weight:600}
+.wcal-grid .d.on svg{position:absolute;left:50%;top:50%;width:2.6rem;height:2.6rem;transform:translate(-50%,-48%);animation:wcalBeat 1.6s ease-in-out infinite}
+@keyframes wcalBeat{0%,100%{transform:translate(-50%,-48%) scale(1)}50%{transform:translate(-50%,-48%) scale(1.12)}}
+.wcal-note{margin-top:1.1rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--dark)}
+@media(max-width:380px){.wcal-grid .wd{font-size:.7rem}}`;
+    document.head.append(st);
+    const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const y = mainDate.getFullYear(), m = mainDate.getMonth(), day = mainDate.getDate();
+    const first = (new Date(y, m, 1).getDay() + 6) % 7;      // Thứ 2 là cột đầu
+    const days = new Date(y, m + 1, 0).getDate();
+    const head = el("div", "wcal-head");
+    head.append(el("div", "wcal-year", String(y)), el("div", "wcal-month", MONTHS[m]));
+    const grid = el("div", "wcal-grid");
+    ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "CN"].forEach((w) => grid.append(el("div", "wd", w)));
+    for (let i = 0; i < first; i++) grid.append(el("div", "d"));
+    for (let d = 1; d <= days; d++) {
+      const c = el("div", "d" + (d === day ? " on" : ""), String(d));
+      if (d === day) c.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34 C8 25 3 19 3 12.5 C3 7.5 7 4 11.5 4 C15 4 18 6 20 9.5 C22 6 25 4 28.5 4 C33 4 37 7.5 37 12.5 C37 19 32 25 20 34 Z" fill="none" stroke="#b5838d" stroke-width="2.2" stroke-linejoin="round"/></svg>');
+      grid.append(c);
+    }
+    box.append(head, grid, el("p", "wcal-note", "Chúng mình sẽ về chung một nhà sau"));
+  })();
+
   $("cd-label").textContent = `${currentEvent ? currentEvent.title : "Ngày cưới"} – ${fmtTime(mainDate)} ${DAYS[mainDate.getDay()]}, ${fmtDate(mainDate)}`;
   const tick = () => {
     let s = Math.max(0, Math.floor((mainDate - Date.now()) / 1000));

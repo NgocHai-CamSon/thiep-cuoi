@@ -157,9 +157,9 @@
     st.textContent = `
 .wcal{max-width:460px;margin:1.2rem auto 1.8rem;padding:1.6rem 1.2rem 1.4rem;background:rgba(255,255,255,.75);border-radius:20px;box-shadow:0 6px 24px rgba(109,76,85,.08);text-align:center}
 .wcal-head{position:relative;line-height:1;margin-bottom:1.3rem}
-.wcal-year{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(3.6rem,17vw,5.4rem);color:var(--dark);letter-spacing:2px}
-.wcal-month{position:absolute;left:50%;bottom:-.55em;transform:translateX(-50%) rotate(-6deg);font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(2.2rem,10vw,3.2rem);color:var(--main);white-space:nowrap;text-shadow:0 0 6px #fff,0 0 2px #fff}
-.wcal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.55rem;margin-top:1.8rem;font-family:"Cormorant Garamond",serif;color:var(--text)}
+.wcal-year{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(4rem,19vw,6rem);color:var(--dark);letter-spacing:1px}
+.wcal-month{position:absolute;left:52%;bottom:-.42em;transform:translateX(-50%) rotate(-4deg);font-family:"Great Vibes","Dancing Script",cursive;font-weight:400;font-size:clamp(3rem,15vw,4.4rem);color:var(--dark);white-space:nowrap;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.95),0 0 3px #fff}
+.wcal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.55rem;margin-top:2.2rem;font-family:"Cormorant Garamond",serif;color:var(--text)}
 .wcal-grid .wd{font-family:"Playfair Display",serif;font-weight:700;font-size:.82rem;color:var(--dark);margin-bottom:.3rem;white-space:nowrap}
 .wcal-grid .d{position:relative;font-size:1.08rem;height:2rem;display:flex;align-items:center;justify-content:center}
 .wcal-grid .d.on{color:var(--dark);font-weight:600}
@@ -168,6 +168,7 @@
 .wcal-note{margin-top:1.1rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--dark)}
 @media(max-width:380px){.wcal-grid .wd{font-size:.7rem}}`;
     document.head.append(st);
+    if (!document.getElementById("gv-font")) { const lk = document.createElement("link"); lk.id = "gv-font"; lk.rel = "stylesheet"; lk.href = "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"; document.head.append(lk); }
     const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     const y = mainDate.getFullYear(), m = mainDate.getMonth(), day = mainDate.getDate();
     const first = (new Date(y, m, 1).getDay() + 6) % 7;      // Thứ 2 là cột đầu

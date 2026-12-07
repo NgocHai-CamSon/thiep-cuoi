@@ -40,7 +40,7 @@ window.WEDDING = {
     "nha-trai": {
       title: "Tiệc Cưới Nhà Trai",
       side: "Nhà trai",
-      datetime: "2027-01-03T11:00:00+07:00",
+      datetime: "2027-01-03T07:00:00+07:00",
       lunar: "Nhằm ngày 26 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà trai",
       address: "Xóm 2, Thôn Lê Lợi, Xã Tiền Hải, Tỉnh Hưng Yên",

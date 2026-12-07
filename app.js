@@ -65,15 +65,15 @@
   const parents = (p) => `${p.father}\n${p.mother}\n${p.address}`;
   $("groom-parents").innerText = parents(W.groom.parents);
   $("bride-parents").innerText = parents(W.bride.parents);
-  $("ann-groom").textContent = W.groom.fullName;
-  $("ann-bride").textContent = W.bride.fullName;
+  $("ann-groom").textContent = W.groom.name;
+  $("ann-bride").textContent = W.bride.name;
   $("guest-inline").textContent = guest;
   // Link mời theo nhóm (vd: "Các Thủ trưởng…") nên KHÔNG điền sẵn tên – khách tự nhập tên mình.
   if (currentEvent) { const sel = document.querySelector('select[name="side"]'); if (sel) sel.value = currentEvent.side; }
   $("f-event").value = eventKey || "";
   ["groom", "bride"].forEach((k) => {
     $(`${k}-photo`).src = W[k].photo;
-    $(`${k}-name`).textContent = W[k].fullName;
+    $(`${k}-name`).textContent = W[k].name;
     $(`${k}-bio`).textContent = W[k].bio;
   });
   $("thank-text").textContent = W.thankYou;
@@ -258,11 +258,12 @@
     const f = (x) => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title + " " + names)}&dates=${f(d)}/${f(e)}&location=${encodeURIComponent(ev.place + ", " + ev.address)}`;
   };
-  const keys = currentEvent ? [eventKey] : Object.keys(W.events); // có ?le= thì chỉ hiện sự kiện đó
+  const keys = Object.keys(W.events); // luôn hiện đủ nhà gái & nhà trai; sự kiện theo link được đánh dấu
   keys.forEach((k) => {
     const ev = W.events[k], d = new Date(ev.datetime);
-    const card = el("div", "card event" + (currentEvent ? " highlight" : ""));
-    if (currentEvent) card.append(el("span", "badge", "Bạn được mời"));
+    const mine = currentEvent && k === eventKey;
+    const card = el("div", "card event" + (mine ? " highlight" : ""));
+    if (mine) card.append(el("span", "badge", "Bạn được mời"));
     card.append(el("p", "side", ev.side), el("h3", null, ev.title), el("p", "time", fmtTime(d)),
       el("p", "date", `${DAYS[d.getDay()]}, ${fmtDate(d)}`), el("p", "lunar", ev.lunar || ""),
       el("p", "place", ev.place), el("p", null, ev.address));

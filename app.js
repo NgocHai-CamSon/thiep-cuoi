@@ -158,8 +158,8 @@
 .wcal{max-width:460px;margin:1.2rem auto 1.8rem;padding:1.6rem 1.2rem 1.4rem;background:rgba(255,255,255,.75);border-radius:20px;box-shadow:0 6px 24px rgba(109,76,85,.08);text-align:center}
 .wcal-head{position:relative;line-height:1;margin-bottom:1.3rem}
 .wcal-year{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(4rem,19vw,6rem);color:var(--dark);letter-spacing:1px}
-.wcal-month{position:absolute;left:52%;bottom:-.42em;transform:translateX(-50%) rotate(-4deg);font-family:"Great Vibes","Dancing Script",cursive;font-weight:400;font-size:clamp(3rem,15vw,4.4rem);color:var(--dark);white-space:nowrap;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.95),0 0 3px #fff}
-.wcal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.55rem;margin-top:2.2rem;font-family:"Cormorant Garamond",serif;color:var(--text)}
+.wcal-month{position:absolute;left:54%;bottom:-.62em;transform:translateX(-50%) rotate(-5deg);font-family:"Great Vibes","Dancing Script",cursive;font-weight:400;font-size:clamp(2.8rem,14vw,4rem);color:var(--dark);white-space:nowrap;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.95),0 0 3px #fff}
+.wcal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.55rem;margin-top:3.4rem;font-family:"Cormorant Garamond",serif;color:var(--text)}
 .wcal-grid .wd{font-family:"Playfair Display",serif;font-weight:700;font-size:.82rem;color:var(--dark);margin-bottom:.3rem;white-space:nowrap}
 .wcal-grid .d{position:relative;font-size:1.08rem;height:2rem;display:flex;align-items:center;justify-content:center}
 .wcal-grid .d.on{color:var(--dark);font-weight:600}
@@ -186,7 +186,7 @@
     box.append(head, grid, el("p", "wcal-note", "Chúng mình sẽ về chung một nhà sau"));
   })();
 
-  $("cd-label").textContent = `${currentEvent ? currentEvent.title : "Ngày cưới"} – ${fmtTime(mainDate)} ${DAYS[mainDate.getDay()]}, ${fmtDate(mainDate)}`;
+  { const cl = $("cd-label"); if (cl) cl.remove(); }   // bỏ dòng "Tiệc cưới … – giờ, ngày" ở phần đếm ngược
   const tick = () => {
     let s = Math.max(0, Math.floor((mainDate - Date.now()) / 1000));
     $("cd-d").textContent = pad(Math.floor(s / 86400)); s %= 86400;

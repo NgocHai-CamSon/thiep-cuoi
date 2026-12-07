@@ -20,8 +20,8 @@ window.WEDDING = {
   },
 
   // Ngày cưới chính (dùng cho bìa thiệp & đếm ngược nếu link không có ?le=)
-  mainDate: "2027-01-02T11:00:00+07:00",
-  dateText: "02 – 03.01.2027",   // ngày hiển thị ở bìa thiệp
+  mainDate: "2027-01-03T07:00:00+07:00",
+  dateText: "03.01.2027",   // ngày hiển thị ở bìa thiệp
   coverPhoto: "cover.jpg",
   quote: "Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
   quoteAuthor: "Antoine de Saint-Exupéry",
@@ -31,8 +31,8 @@ window.WEDDING = {
     "nha-gai": {
       title: "Tiệc Cưới Nhà Gái",
       side: "Nhà gái",
-      datetime: "2027-01-02T11:00:00+07:00",
-      lunar: "Nhằm ngày 25 tháng 11 năm Bính Ngọ",
+      datetime: "2027-01-03T07:00:00+07:00",
+      lunar: "Nhằm ngày 26 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà gái",
       address: "Xóm Cửa Hàng, Thôn An Vĩnh, Xã Lạc Phượng, Thành phố Hải Phòng",
       mapQuery: "Thôn An Vĩnh, Lạc Phượng, Hải Phòng"
@@ -40,7 +40,7 @@ window.WEDDING = {
     "nha-trai": {
       title: "Tiệc Cưới Nhà Trai",
       side: "Nhà trai",
-      datetime: "2027-01-03T07:00:00+07:00",
+      datetime: "2027-01-03T10:00:00+07:00",
       lunar: "Nhằm ngày 26 tháng 11 năm Bính Ngọ",
       place: "Tư gia nhà trai",
       address: "Xóm 2, Thôn Lê Lợi, Xã Tiền Hải, Tỉnh Hưng Yên",
@@ -60,8 +60,8 @@ window.WEDDING = {
     { time: "Mùa thu 2026", title: "Lời cầu hôn",
       text: "Mùa thu năm 2026 ghé qua, mang theo gió heo may dịu nhẹ và một lời cầu hôn chứa đựng cả sự chân thành, mở ra một trang mới cho cả hai.",
       photo: "story1.jpg" },
-    { time: "02 – 03.01.2027", title: "Về chung một nhà",
-      text: "Và hôm nay, ngày 02 - 03 tháng 01 năm 2027, chúng mình chính thức về chung một nhà. Cảm ơn vì đã tìm thấy nhau, cùng đi qua những ngày nắng đẹp và sẵn sàng nắm tay nhau bước vào hành trình dài rộng phía trước.",
+    { time: "03.01.2027", title: "Về chung một nhà",
+      text: "Và hôm nay, ngày 03 tháng 01 năm 2027, chúng mình chính thức về chung một nhà. Cảm ơn vì đã tìm thấy nhau, cùng đi qua những ngày nắng đẹp và sẵn sàng nắm tay nhau bước vào hành trình dài rộng phía trước.",
       photo: "story4.jpg" }
   ],
 

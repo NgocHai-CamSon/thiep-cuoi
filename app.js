@@ -173,6 +173,7 @@
 
   // ---- Máy bay giấy bay dọc đường chỉ chuyện tình, theo vị trí cuộn ----
   (function storyPlane() {
+    const st = document.createElement("style"); st.textContent = "@media(max-width:700px){.dress{padding-left:68px;text-align:left}}"; document.head.append(st);
     const tl = $("timeline"); const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg"); svg.classList.add("tl-svg"); svg.setAttribute("aria-hidden", "true");
     const base = document.createElementNS(NS, "path"); base.classList.add("tl-line");
@@ -204,9 +205,29 @@
         d += ` C ${x + r * 2.2} ${bot + r * 1.2} ${x - r * 2.2} ${bot + r * 1.2} ${x} ${bot - r}`;    // vòng lại
         d += ` L ${x} ${bot}`; anchors.push([bot, measure(d)]);
       });
-      d += ` L ${x} ${H}`;
+      // Tiếp tục qua phần Sự kiện cưới (đi men lề trái để không đè thẻ), hạ cánh cạnh dòng gợi ý dress code rồi dừng
+      const evSec = $("events"), dress = $("dress"), cards = [...document.querySelectorAll("#event-list > *")];
+      let endY = H;
+      if (evSec && dress && dress.textContent.trim()) {
+        const tlLeft = tl.getBoundingClientRect().left;
+        const cLeft = cards.length ? Math.min(...cards.map((c) => c.getBoundingClientRect().left)) : evSec.getBoundingClientRect().left + 20;
+        const gx = Math.max(8, cLeft - (mobile ? 10 : 24)) - tlLeft;            // lề trái của khu sự kiện (toạ độ trong timeline)
+        const evTop = evSec.getBoundingClientRect().top - tTop + 12;
+        const rg = document.createRange(); rg.selectNodeContents(dress);
+        const dr = rg.getBoundingClientRect(), drb = dress.getBoundingClientRect();
+        const dY = (drb.top + drb.bottom) / 2 - tTop;
+        const landX = Math.max(gx + 46, dr.left - tlLeft - 30);
+        const lastY = anchors[anchors.length - 1][0];
+        const midY = Math.max(lastY + 10, Math.min(evTop - 40, H));
+        d += ` L ${x} ${midY}`;
+        d += ` C ${x} ${midY + 50} ${gx} ${evTop - 50} ${gx} ${evTop}`;                      // rẽ ra lề
+        d += ` L ${gx} ${dY - 60}`;                                                          // bay dọc phần sự kiện
+        d += ` C ${gx} ${dY - 10} ${landX - 40} ${dY} ${landX} ${dY}`;                       // hạ cánh nằm ngang
+        endY = dY;
+      } else d += ` L ${x} ${H}`;
+      svg.style.height = Math.max(H, endY + 30) + "px"; svg.setAttribute("viewBox", `0 0 ${W0} ${Math.max(H, endY + 30)}`);
       base.setAttribute("d", d); done.setAttribute("d", d);
-      total = base.getTotalLength(); anchors.push([H, total]); done.style.strokeDasharray = total; update(true);
+      total = base.getTotalLength(); anchors.push([endY, total]); done.style.strokeDasharray = total; update(true);
     };
     const update = (jump) => {
       const rc = tl.getBoundingClientRect();
@@ -226,7 +247,9 @@
     addEventListener("scroll", () => update(false), { passive: true });
     addEventListener("resize", build);
     tl.querySelectorAll("img").forEach((im) => im.addEventListener("load", build));
-    setTimeout(build, 50);
+    ["story", "events"].forEach((id) => $(id) && $(id).addEventListener("transitionend", (e) => { if (e.target.id === id) build(); }));
+    if (document.fonts) document.fonts.ready.then(build);
+    setTimeout(build, 50); setTimeout(build, 1500);
   })();
 
   // ---- Sự kiện ----
@@ -243,9 +266,7 @@
     card.append(el("p", "side", ev.side), el("h3", null, ev.title), el("p", "time", fmtTime(d)),
       el("p", "date", `${DAYS[d.getDay()]}, ${fmtDate(d)}`), el("p", "lunar", ev.lunar || ""),
       el("p", "place", ev.place), el("p", null, ev.address));
-    const map = el("iframe"); map.loading = "lazy";
-    map.src = `https://maps.google.com/maps?q=${encodeURIComponent(ev.mapQuery || ev.address)}&z=15&output=embed`;
-    card.append(map);
+    // Ẩn bản đồ nhúng – chỉ giữ nút Chỉ đường & Lưu vào lịch
     const act = el("div", "actions");
     const a1 = el("a", "btn-o", "Chỉ đường"); a1.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery || ev.address)}`; a1.target = "_blank";
     const a2 = el("a", "btn-o", "Lưu vào lịch"); a2.href = toGCal(ev); a2.target = "_blank";

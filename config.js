@@ -59,10 +59,10 @@ window.WEDDING = {
       photo: "https://lh3.googleusercontent.com/d/1223B-DOmnkPdZLVwp4Ka0WWtNlkt6ajV=w1200", fallback: "story2.jpg" },
     { time: "Mùa thu 2026", title: "Lời cầu hôn",
       text: "Mùa thu năm 2026 ghé qua, mang theo gió heo may dịu nhẹ và một lời cầu hôn chứa đựng cả sự chân thành, mở ra một trang mới cho cả hai.",
-      photo: "https://lh3.googleusercontent.com/d/1xnFJz1FgrGCwyRaWn0p4IYJLrMN8C_3A=w1200", fallback: "story3.jpg" },
+      photo: "story1.jpg" },
     { time: "02 – 03.01.2027", title: "Về chung một nhà",
       text: "Và hôm nay, ngày 02 - 03 tháng 01 năm 2027, chúng mình chính thức về chung một nhà. Cảm ơn vì đã tìm thấy nhau, cùng đi qua những ngày nắng đẹp và sẵn sàng nắm tay nhau bước vào hành trình dài rộng phía trước.",
-      photo: "https://lh3.googleusercontent.com/d/1Z7SlMRbDGshw4t4y-jUcNF20wrmZ0IK9=w1200", fallback: "story4.jpg" }
+      photo: "story4.jpg" }
   ],
 
   // --- Album ảnh ---
